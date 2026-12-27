@@ -87,6 +87,10 @@ cpuid %a(register)
 00001010 aaaa0000 00000000 00000000
 # 将cpu支持的选项返回到寄存器 %a。(大概是 VVVVVVVV 00000000 00000000 XXXXXXXX)
 
+kb_haskey %a(register)
+00001011 aaaa0000 00000000 00000000
+# 将键盘缓存区是否有按键返回到寄存器 %a。
+
 nand %a(register), %b(register), %c(register)
 00100000 aaaabbbb 0000cccc 00000000
 # 对寄存器 %b 和寄存器 %c 的值执行按位与非运算，并将结果存入寄存器 %a。
@@ -415,7 +419,7 @@ csrr %a(register), %idx(cs_register)
 # 读取特殊寄存器 %idx 的值，并写回寄存器 %a。
 
 csrw %idx(cs_register), %a(register)
-10110001 0000aaaa 00000000 0000iiii 
+10110001 0000aaaa 00000000 0000iiii
 # 将寄存器 %a 的值写入特殊寄存器 %idx。
 
 db %a:U8(immediate)
