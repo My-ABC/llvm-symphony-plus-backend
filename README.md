@@ -4,6 +4,8 @@ Symphony Plus v1.2 CPU 架构的 LLVM 后端。
 
 ## 依赖要求
 
+> 已在 **WSL2 Ubuntu 24.04.1 LTS** 上验证，LLVM 14.0.6（`llvm-14-dev`）。
+
 - **CMake**: >= 3.20.0
 - **LLVM**: 14.0（需要完整的 LLVM 开发包，包括头文件和 CMake 配置）
 - **C++ 编译器**: 支持 C++17 标准（如 GCC 7+, Clang 5+）
