@@ -24,5 +24,9 @@ include(HandleLLVMOptions)
 include(TableGen)
 include(AddLLVM)
 
+# Build as a shared library (plugin)
+set(LLVM_ENABLE_PLUGINS ON)
+set(LLVM_ENABLE_SHARED ON)
+
 # Add the target subdirectory
 add_subdirectory(lib/Target/SymphonyPlus)

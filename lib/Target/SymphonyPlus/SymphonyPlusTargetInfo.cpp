@@ -22,3 +22,12 @@ extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetInfo() 
   RegisterTarget X(getTheSymphonyPlusTarget(), "symphonyplus",
                        "Symphony Plus v1.1", "SymphonyPlus");
 }
+
+// Forward declaration for MC layer initialization
+extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetMC();
+
+// Plugin initialization - called when the library is loaded
+extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTarget() {
+  LLVMInitializeSymphonyPlusTargetInfo();
+  LLVMInitializeSymphonyPlusTargetMC();
+}

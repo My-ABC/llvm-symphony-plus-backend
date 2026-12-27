@@ -40,12 +40,22 @@ Symphony Plus is a 32-bit RISC-style CPU with:
         └── SymphonyPlusMCCodeEmitter.h/cpp # Code emitter
 ```
 
-## Build Instructions
+## Build Instructions (OOT Plugin)
 
 ```bash
 mkdir build && cd build
-cmake -DLLVM_DIR=/path/to/llvm/cmake ..
+cmake -DLLVM_DIR=/usr/lib/llvm-14/cmake ..
 make
+```
+
+This will build the backend as a shared library plugin (`libLLVMSymphonyPlus.so`).
+
+## Usage
+
+Load the plugin with llc:
+
+```bash
+llc-14 -load=build/lib/LLVMSymphonyPlus.so -march=symphonyplus -filetype=asm input.ll -o output.asm
 ```
 
 ## Current Status
@@ -62,6 +72,7 @@ make
 
 ## Notes
 
+- Built as OOT (out-of-tree) plugin - loads with `llc-14 -load`
 - ELF object writer is deferred; using assembly output (`llc -filetype=asm`) for now
 - CSR registers are accessed via csrr/csrw instructions with immediate indices, not as TableGen registers
 - Only R1-R13 are allocatable by the register allocator; ZR, SP, and FLAGS are reserved
