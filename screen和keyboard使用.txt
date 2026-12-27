@@ -1,0 +1,71 @@
+显示模式
+0: ASCII 8 (单色 ASCII 字符模式)   (96x40)
+1: ASCII 32 (8位色 ASCII 字符模式) (96x40)
+2: Pixel 8 (8位色点阵图形模式)
+3: Pixel 32 (真彩色点阵图形模式)
+
+ASCII 8
+选项
+0 切换模式
+1 设置数据偏移
+2 设置前景色 (RRRGGGBB)
+3 设置背景色 (RRRGGGBB)
+4 设置字体 (cp437, cp850, cp910和cp866)
+
+ASCII32
+CCCCCCCC RRRGGGBB RRRGGGBB 00000000
+字符 前景色 背景色 填充
+选项：
+0 切换模式
+1 设置数据偏移
+
+Pixel 8
+RRRGGGBB
+选项
+0 切换模式
+1 设置数据偏移
+2 选择分辨率 (最低4x3, 最高1024x768)
+4 x (setting + 1) : 3 x (setting + 1)
+
+Pixel 32
+RRRRRRRR GGGGGGGG BBBBBBBB 00000000
+选项
+0 切换模式
+1 设置数据偏移
+2 选择分辨率 (最低4x3, 最高1024x768)
+4 x (setting + 1) : 3 x (setting + 1)
+
+keyboard:
+输入事件
+0 key_down 字符模式
+1 key_up 字符模式
+2 key_down_physical 键位模式
+3 key_up_physical 键位模式
+4 mouse_left_down
+5 mouse_left_up
+6 mouse_right_down
+7 mouse_right_up
+8 mouse_middle_down
+9 mouse_middle_up
+10 mouse_scroll_down 滚轮向下
+11 mouse_scroll_up 滚轮向上
+12 mouse_move 鼠标光标移动
+255 no_event
+
+监听设置
+有一个bit向量
+0~12位对应上面的0~12事件
+13位是1就会隐藏鼠标
+
+键盘输入值
+ASCII码
+点W -> 0x77
+
+键位模式
+比如空格在第5行的第三列，就是0x53
+
+鼠标会给你 (坐标按照screen的分辨率,字符模式按照96x40)
+YYYYYYYYYY XXXXXXXXXX
+
+read_event:
+给你TTTTTTTT VVVVVVVV VVVVVVVV VVVVVVVV
