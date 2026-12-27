@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.20.0)
 
 project(SymphonyPlusBackend)
 
-# Find LLVM package
-find_package(LLVM 14 REQUIRED CONFIG)
+# Find LLVM package - specify version 14
+find_package(LLVM 14.0 REQUIRED CONFIG)
 
 message(STATUS "Found LLVM ${LLVM_PACKAGE_VERSION}")
 message(STATUS "Using LLVMConfig.cmake in: ${LLVM_DIR}")
