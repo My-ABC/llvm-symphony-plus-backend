@@ -20,7 +20,7 @@ Target &llvm::getTheSymphonyPlusTarget() {
 extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetInfo() {
   // 注册目标为通用目标（不绑定到特定的 Triple）
   RegisterTarget X(getTheSymphonyPlusTarget(), "symphonyplus",
-                       "Symphony Plus v1.1", "SymphonyPlus");
+                       "Symphony Plus v1.2", "SymphonyPlus");
 }
 
 // MC 层初始化的前向声明

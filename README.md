@@ -1,6 +1,6 @@
 # LLVM Symphony Plus 后端
 
-Symphony Plus v1.1 CPU 架构的 LLVM 后端。
+Symphony Plus v1.2 CPU 架构的 LLVM 后端。
 
 ## 依赖要求
 
@@ -28,6 +28,13 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 - 内存：64MiB 主存，16MiB 外存，16MiB 非易失性内存
 - 中断/异常支持，包括定时器中断
 
+### v1.2 变更
+
+相对 v1.1 的主要更新（详见 `docs/change.log`）：
+
+- **M 扩展**：新增 `mull`（取 32 位乘法低 32 位）、`mulh`（高 32 位）、`div`（除法）、`mod`（取余）指令
+- **CPUID**：版本号更新为 `0x1200000F`，`cpuid` 返回的特性位包含"支持硬件 M 扩展"（bit3）
+
 ## 项目结构
 
 ```
@@ -36,7 +43,7 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 ├── README.md
 ├── docs/
 │   ├── cpu.isa                      # ISA 规范
-│   ├── change.log                   # v1.1 更新日志
+│   ├── change.log                   # ISA 更新日志
 │   └── screen和keyboard使用.txt       # 显示和输入设备规格
 └── lib/Target/SymphonyPlus/
     ├── CMakeLists.txt                # 目标 CMake 配置
