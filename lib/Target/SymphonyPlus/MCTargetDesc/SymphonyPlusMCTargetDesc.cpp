@@ -75,5 +75,6 @@ extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetMC() {
   TargetRegistry::RegisterMCInstPrinter(T, createSymphonyPlusMCInstPrinter);
   TargetRegistry::RegisterMCCodeEmitter(T, createSymphonyPlusMCCodeEmitter);
   TargetRegistry::RegisterMCAsmBackend(T, createSymphonyPlusAsmBackend);
-  TargetRegistry::RegisterObjectTarget(T, createSymphonyPlusELFObjectWriter);
+  // TODO: ELF object writer - deferred, using assembly output for now
+  // TargetRegistry::RegisterObjectTarget(T, createSymphonyPlusELFObjectWriter);
 }

@@ -52,7 +52,8 @@ bool SymphonyPlusAsmBackend::writeNopData(raw_ostream &OS,
 
 std::unique_ptr<MCObjectTargetWriter>
 SymphonyPlusAsmBackend::createObjectTargetWriter() const {
-  return createSymphonyPlusELFObjectWriter(0);
+  // TODO: ELF object writer - deferred, using assembly output for now
+  return nullptr;
 }
 
 MCAsmBackend *llvm::createSymphonyPlusAsmBackend(const Target &T,

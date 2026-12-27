@@ -17,7 +17,6 @@ class MCAsmBackend;
 class MCCodeEmitter;
 class MCContext;
 class MCInstrInfo;
-class MCObjectTargetWriter;
 class MCRegisterInfo;
 class MCSubtargetInfo;
 class MCStreamer;
@@ -34,7 +33,8 @@ MCAsmBackend *createSymphonyPlusAsmBackend(const Target &T,
 MCCodeEmitter *createSymphonyPlusMCCodeEmitter(const MCInstrInfo &MCII,
                                                MCContext &Ctx);
 
-MCObjectTargetWriter *createSymphonyPlusELFObjectWriter(uint8_t OSABI);
+// TODO: ELF object writer - deferred, using assembly output for now
+// MCObjectTargetWriter *createSymphonyPlusELFObjectWriter(uint8_t OSABI);
 
 } // end namespace llvm
 

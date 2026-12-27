@@ -9,7 +9,7 @@
 // General Purpose Registers
 // Encoding matches the ISA specification (4-bit encoding)
 let Namespace = "SymphonyPlus" in {
-  def ZR    : Register<"zr">,    DwarfRegNum<0>;  // 0000
+  def ZR    : Register<"zr">,    DwarfRegNum<0>;  // 0000 - Hard zero, reads as 0, writes ignored
   def R1    : Register<"r1">,    DwarfRegNum<1>;  // 0001
   def R2    : Register<"r2">,    DwarfRegNum<2>;  // 0010
   def R3    : Register<"r3">,    DwarfRegNum<3>;  // 0011
@@ -22,26 +22,30 @@ let Namespace = "SymphonyPlus" in {
   def R10   : Register<"r10">,   DwarfRegNum<10>; // 1010
   def R11   : Register<"r11">,   DwarfRegNum<11>; // 1011
   def R12   : Register<"r12">,   DwarfRegNum<12>; // 1100
-  def SP    : Register<"sp">,    DwarfRegNum<13>; // 1110
-  def FLAGS : Register<"flags">, DwarfRegNum<14>; // 1111
+  def R13   : Register<"r13">,   DwarfRegNum<13>; // 1101
+  def SP    : Register<"sp">,    DwarfRegNum<14>; // 1110 - Reserved for FrameLowering
+  def FLAGS : Register<"flags">, DwarfRegNum<15>; // 1111 - Flags register, written by cmp, read by conditional jumps
 }
 
-// CSR Registers (with Mode=101, I=1)
-def IFLAGS : Register<"iflags">, DwarfRegNum<15>;
-def IARG0  : Register<"iarg0">,  DwarfRegNum<16>;
+// CSR registers are NOT defined as TableGen registers.
+// They are accessed via csrr/csrw instructions with 4-bit immediate indices.
+// CSR iflags = 0x0, iarg0 = 0x1 (as defined in the ISA)
 
 // Register Classes
+// Only R1-R13 are allocatable by the register allocator
 def GPR : RegisterClass<"SymphonyPlus", [i32], 32,
-          (add R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, SP)> {
+          (add R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13)> {
   let RegClassKind = "GPRRegClass";
 }
 
+// GPR with ZR included (for instructions that can use ZR as destination)
 def GPRWithZR : RegisterClass<"SymphonyPlus", [i32], 32,
-                 (add ZR, R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, SP)> {
+                 (add ZR, R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13)> {
   let RegClassKind = "GPRRegClass";
 }
 
-def CSR : RegisterClass<"SymphonyPlus", [i32], 32,
-          (add IFLAGS, IARG0)> {
-  let RegClassKind = "CSRRegClass";
+// GPR with SP included (for instructions that can use SP as operand)
+def GPRWithSP : RegisterClass<"SymphonyPlus", [i32], 32,
+                 (add R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, SP)> {
+  let RegClassKind = "GPRRegClass";
 }
