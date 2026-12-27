@@ -8,5 +8,7 @@ add_llvm_library(LLVMSymphonyPlusDesc SHARED
   )
 
 add_dependencies(LLVMSymphonyPlusDesc
-  LLVMSymphonyPlusInfo
+  LLVMSymphonyPlus
   )
+
+target_link_libraries(LLVMSymphonyPlusDesc PRIVATE LLVMSymphonyPlus)
