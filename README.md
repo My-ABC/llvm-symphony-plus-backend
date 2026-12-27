@@ -2,6 +2,19 @@
 
 Symphony Plus v1.1 CPU 架构的 LLVM 后端。
 
+## 依赖要求
+
+- **CMake**: >= 3.20.0
+- **LLVM**: 14.0（需要完整的 LLVM 开发包，包括头文件和 CMake 配置）
+- **C++ 编译器**: 支持 C++17 标准（如 GCC 7+, Clang 5+）
+- **TableGen**: LLVM 的 TableGen 工具（随 LLVM 14 一起提供）
+
+在 Ubuntu/Debian 系统上，可以通过以下命令安装依赖：
+
+```bash
+sudo apt-get install cmake g++ llvm-14-dev clang-14
+```
+
 ## 架构概述
 
 Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：

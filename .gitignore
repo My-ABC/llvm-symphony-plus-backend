@@ -19,6 +19,7 @@ LinkFlags.cmake
 *.so
 *.dylib
 *.dll
+*.log
 
 # TableGen generated files
 *Gen*.inc
