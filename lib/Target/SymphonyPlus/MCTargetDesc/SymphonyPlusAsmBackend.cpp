@@ -1,4 +1,4 @@
-//===-- SymphonyPlusAsmBackend.cpp - SymphonyPlus Assembler Backend ------===//
+//===-- SymphonyPlusAsmBackend.cpp - SymphonyPlus 汇编器后端 ------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -26,7 +26,7 @@ void SymphonyPlusAsmBackend::applyFixup(const MCAssembler &Asm,
                                         uint64_t Value, bool IsResolved,
                                         const MCSubtargetInfo *STI) const {
   uint64_t Offset = Fixup.getOffset();
-  unsigned NumBytes = 4; // Symphony Plus is 32-bit
+  unsigned NumBytes = 4; // Symphony Plus 是 32 位
 
   if (Offset + NumBytes > Data.size()) {
     Asm.getContext().reportError(Fixup.getLoc(),
@@ -34,7 +34,7 @@ void SymphonyPlusAsmBackend::applyFixup(const MCAssembler &Asm,
     return;
   }
 
-  // Apply the fixup in little-endian format
+  // 以小端格式应用修复
   for (unsigned i = 0; i < NumBytes; ++i) {
     Data[Offset + i] = (Value >> (i * 8)) & 0xFF;
   }
@@ -42,7 +42,7 @@ void SymphonyPlusAsmBackend::applyFixup(const MCAssembler &Asm,
 
 bool SymphonyPlusAsmBackend::writeNopData(raw_ostream &OS,
                                            uint64_t Count) const {
-  // NOP instruction is 0x00000000
+  // NOP 指令是 0x00000000
   for (uint64_t i = 0; i < Count; i += 4) {
     support::endian::write<uint32_t>(OS, 0x00000000,
                                      llvm::endianness::little);
@@ -52,7 +52,7 @@ bool SymphonyPlusAsmBackend::writeNopData(raw_ostream &OS,
 
 std::unique_ptr<MCObjectTargetWriter>
 SymphonyPlusAsmBackend::createObjectTargetWriter() const {
-  // TODO: ELF object writer - deferred, using assembly output for now
+  // TODO: ELF object writer - 暂缓，目前使用汇编输出
   return nullptr;
 }
 

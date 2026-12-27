@@ -1,4 +1,4 @@
-//===-- SymphonyPlusTargetInfo.cpp - SymphonyPlus Target Implementation ---===//
+//===-- SymphonyPlusTargetInfo.cpp - SymphonyPlus 目标实现 ---===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -18,15 +18,15 @@ Target &llvm::getTheSymphonyPlusTarget() {
 }
 
 extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetInfo() {
-  // Register the target as a generic target (not tied to a specific Triple)
+  // 注册目标为通用目标（不绑定到特定的 Triple）
   RegisterTarget X(getTheSymphonyPlusTarget(), "symphonyplus",
                        "Symphony Plus v1.1", "SymphonyPlus");
 }
 
-// Forward declaration for MC layer initialization
+// MC 层初始化的前向声明
 extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetMC();
 
-// Plugin initialization - called when the library is loaded
+// 插件初始化 - 在库加载时调用
 extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTarget() {
   LLVMInitializeSymphonyPlusTargetInfo();
   LLVMInitializeSymphonyPlusTargetMC();

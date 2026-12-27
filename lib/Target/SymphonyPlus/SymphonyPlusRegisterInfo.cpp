@@ -1,4 +1,4 @@
-//===-- SymphonyPlusRegisterInfo.cpp - SymphonyPlus Register Info -------===//
+//===-- SymphonyPlusRegisterInfo.cpp - SymphonyPlus 寄存器信息 -------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -26,9 +26,9 @@ SymphonyPlusRegisterInfo::SymphonyPlusRegisterInfo()
 const uint32_t *
 SymphonyPlusRegisterInfo::getCallPreservedMask(const MachineFunction &MF,
                                                CallingConv::ID CC) const {
-  // TODO: Define calling convention preserved registers
+  // TODO: 定义调用约定保留寄存器
   static const uint32_t CalleeSavedRegMask[] = {
-      0 // No callee-saved registers defined yet
+      0 // 尚未定义被调用者保存的寄存器
   };
   return CalleeSavedRegMask;
 }
@@ -37,13 +37,13 @@ BitVector SymphonyPlusRegisterInfo::getReservedRegs(
     const MachineFunction &MF) const {
   BitVector Reserved(getNumRegs());
 
-  // ZR (0) - Hard zero register, always reserved
+  // ZR (0) - 硬零寄存器，始终保留
   Reserved.set(SymphonyPlus::ZR);
 
-  // SP (14) - Stack pointer, reserved for FrameLowering
+  // SP (14) - 栈指针，保留给 FrameLowering
   Reserved.set(SymphonyPlus::SP);
 
-  // FLAGS (15) - Flags register, written by cmp, read by conditional jumps
+  // FLAGS (15) - 标志寄存器，由 cmp 写入，由条件跳转读取
   Reserved.set(SymphonyPlus::FLAGS);
 
   return Reserved;
@@ -52,7 +52,7 @@ BitVector SymphonyPlusRegisterInfo::getReservedRegs(
 void SymphonyPlusRegisterInfo::eliminateFrameIndex(
     MachineBasicBlock::iterator MI, int SPAdj, unsigned FIOperandNum,
     RegScavenger *RS) const {
-  // TODO: Implement frame index elimination for stack access
+  // TODO: 实现栈访问的帧索引消除
   llvm_unreachable("Frame index elimination not yet implemented");
 }
 

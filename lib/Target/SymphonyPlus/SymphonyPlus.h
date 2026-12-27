@@ -1,4 +1,4 @@
-//===-- SymphonyPlus.h - Top-level interface for SymphonyPlus target ----===//
+//===-- SymphonyPlus.h - SymphonyPlus 目标顶层接口 ----===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -13,7 +13,7 @@ namespace llvm {
 class Target;
 class SymphonyPlusTargetMachine;
 
-// Target registration function (called from initialization)
+// 目标注册函数（从初始化调用）
 Target &getTheSymphonyPlusTarget();
 
 } // end namespace llvm

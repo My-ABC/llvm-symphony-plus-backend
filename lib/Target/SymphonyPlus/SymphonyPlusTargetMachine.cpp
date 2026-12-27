@@ -1,4 +1,4 @@
-//===-- SymphonyPlusTargetMachine.cpp - SymphonyPlus Target Machine ------===//
+//===-- SymphonyPlusTargetMachine.cpp - SymphonyPlus 目标机器 ------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -20,9 +20,9 @@ extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTarget() {
 }
 
 static const char *getDataLayoutString(const Triple &TT) {
-  // Symphony Plus is a 32-bit little-endian architecture
-  // 16 general-purpose registers (r1-r12, sp, flags, zr)
-  // 32-bit pointers and integers
+  // Symphony Plus 是 32 位小端架构
+  // 16 个通用寄存器（r1-r12, sp, flags, zr）
+  // 32 位指针和整数
   return "e-m:e-p:32:32-i64:64-f80:128-n8:16:32:64-S128";
 }
 
@@ -47,7 +47,7 @@ public:
   }
 
   bool addInstSelector() override {
-    // TODO: Implement instruction selector
+    // TODO: 实现指令选择器
     return false;
   }
 

@@ -1,4 +1,4 @@
-//===-- SymphonyPlusMCTargetDesc.cpp - SymphonyPlus Target Descriptions ---===//
+//===-- SymphonyPlusMCTargetDesc.cpp - SymphonyPlus 目标描述 ---===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -34,7 +34,7 @@ static MCInstrInfo *createSymphonyPlusMCInstrInfo() {
 
 static MCRegisterInfo *createSymphonyPlusMCRegisterInfo(const Triple &TT) {
   MCRegisterInfo *X = new MCRegisterInfo();
-  InitSymphonyPlusMCRegisterInfo(X, 0); // PC register
+  InitSymphonyPlusMCRegisterInfo(X, 0); // PC 寄存器
   return X;
 }
 
@@ -75,6 +75,6 @@ extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetMC() {
   TargetRegistry::RegisterMCInstPrinter(T, createSymphonyPlusMCInstPrinter);
   TargetRegistry::RegisterMCCodeEmitter(T, createSymphonyPlusMCCodeEmitter);
   TargetRegistry::RegisterMCAsmBackend(T, createSymphonyPlusAsmBackend);
-  // TODO: ELF object writer - deferred, using assembly output for now
+  // TODO: ELF object writer - 暂缓，目前使用汇编输出
   // TargetRegistry::RegisterObjectTarget(T, createSymphonyPlusELFObjectWriter);
 }

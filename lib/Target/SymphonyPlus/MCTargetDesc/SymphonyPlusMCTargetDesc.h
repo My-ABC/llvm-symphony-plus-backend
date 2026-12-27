@@ -1,4 +1,4 @@
-//===-- SymphonyPlusMCTargetDesc.h - SymphonyPlus Target Descriptions ----===//
+//===-- SymphonyPlusMCTargetDesc.h - SymphonyPlus 目标描述 ----===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -33,7 +33,7 @@ MCAsmBackend *createSymphonyPlusAsmBackend(const Target &T,
 MCCodeEmitter *createSymphonyPlusMCCodeEmitter(const MCInstrInfo &MCII,
                                                MCContext &Ctx);
 
-// TODO: ELF object writer - deferred, using assembly output for now
+// TODO: ELF object writer - 暂缓，目前使用汇编输出
 // MCObjectTargetWriter *createSymphonyPlusELFObjectWriter(uint8_t OSABI);
 
 } // end namespace llvm

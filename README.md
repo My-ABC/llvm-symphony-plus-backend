@@ -1,46 +1,48 @@
-# LLVM Symphony Plus Backend
+# LLVM Symphony Plus 后端
 
-LLVM backend for Symphony Plus v1.1 CPU architecture.
+Symphony Plus v1.1 CPU 架构的 LLVM 后端。
 
-## Architecture Overview
+## 架构概述
 
-Symphony Plus is a 32-bit RISC-style CPU with:
-- 16 registers (ZR, R1-R13, SP, FLAGS)
-  - ZR (0): Hard zero register, reads as 0, writes ignored
-  - R1-R13: 13 allocatable general-purpose registers
-  - SP (14): Stack pointer, reserved for FrameLowering
-  - FLAGS (15): Flags register, written by cmp, read by conditional jumps
-- 2 CSR registers (iflags, iarg0) - accessed via csrr/csrw with 4-bit immediate indices
-- 32-bit fixed-length instructions
-- Memory: 64MiB main, 16MiB external, 16MiB non-volatile
-- Interrupt/exception support with timer interrupt
+Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
+- 16 个寄存器（ZR, R1-R13, SP, FLAGS）
+  - ZR (0): 硬零寄存器，读出恒为 0，写入无效
+  - R1-R13: 13 个可分配的通用寄存器
+  - SP (14): 栈指针，保留给 FrameLowering 使用
+  - FLAGS (15): 标志寄存器，由 cmp 写入，由条件跳转读取
+- 2 个 CSR 寄存器（iflags, iarg0）- 通过 csrr/csrw 指令以 4 位立即数索引访问
+- 32 位定长指令
+- 内存：64MiB 主存，16MiB 外存，16MiB 非易失性内存
+- 中断/异常支持，包括定时器中断
 
-## Project Structure
+## 项目结构
 
 ```
 .
-├── CMakeLists.txt                    # Root CMake configuration
+├── CMakeLists.txt                    # 根目录 CMake 配置
 ├── README.md
-├── cpu.isa                          # ISA specification
-├── change.log                       # v1.1 changelog
+├── docs/
+│   ├── cpu.isa                      # ISA 规范
+│   ├── change.log                   # v1.1 更新日志
+│   └── screen和keyboard使用.txt       # 显示和输入设备规格
 └── lib/Target/SymphonyPlus/
-    ├── CMakeLists.txt                # Target CMake configuration
-    ├── SymphonyPlus.td              # Target description (TableGen)
-    ├── SymphonyPlusRegisterInfo.td   # Register definitions
-    ├── SymphonyPlus.h                # Target header
-    ├── SymphonyPlusTargetInfo.h/cpp # Target registration
-    ├── SymphonyPlusTargetMachine.h/cpp # Target machine and pass config
-    ├── SymphonyPlusRegisterInfo.h/cpp # Register info implementation
+    ├── CMakeLists.txt                # 目标 CMake 配置
+    ├── SymphonyPlus.td              # 目标描述（TableGen）
+    ├── SymphonyPlusRegisterInfo.td   # 寄存器定义
+    ├── SymphonyPlus.h                # 目标头文件
+    ├── SymphonyPlusTargetInfo.h/cpp # 目标注册
+    ├── SymphonyPlusTargetMachine.h/cpp # 目标机器和 Pass 配置
+    ├── SymphonyPlusRegisterInfo.h/cpp # 寄存器信息实现
     └── MCTargetDesc/
-        ├── CMakeLists.txt            # MC layer CMake
-        ├── SymphonyPlusMCTargetDesc.h/cpp # MC target description
-        ├── SymphonyPlusMCAsmInfo.h/cpp    # Assembly info
-        ├── SymphonyPlusInstPrinter.h/cpp # Instruction printer
-        ├── SymphonyPlusAsmBackend.h/cpp   # Assembler backend
-        └── SymphonyPlusMCCodeEmitter.h/cpp # Code emitter
+        ├── CMakeLists.txt            # MC 层 CMake
+        ├── SymphonyPlusMCTargetDesc.h/cpp # MC 目标描述
+        ├── SymphonyPlusMCAsmInfo.h/cpp    # 汇编信息
+        ├── SymphonyPlusInstPrinter.h/cpp # 指令打印器
+        ├── SymphonyPlusAsmBackend.h/cpp   # 汇编器后端
+        └── SymphonyPlusMCCodeEmitter.h/cpp # 代码发射器
 ```
 
-## Build Instructions (OOT Plugin)
+## 构建说明（OOT 插件）
 
 ```bash
 mkdir build && cd build
@@ -48,31 +50,31 @@ cmake -DLLVM_DIR=/usr/lib/llvm-14/cmake ..
 make
 ```
 
-This will build the backend as a shared library plugin (`libLLVMSymphonyPlus.so`).
+这将把后端构建为共享库插件（`libLLVMSymphonyPlus.so`）。
 
-## Usage
+## 使用方法
 
-Load the plugin with llc:
+使用 llc 加载插件：
 
 ```bash
 llc-14 -load=build/lib/LLVMSymphonyPlus.so -march=symphonyplus -filetype=asm input.ll -o output.asm
 ```
 
-## Current Status
+## 当前状态
 
-- [x] Basic target infrastructure
-- [x] Register definitions (GPR, reserved registers)
-- [x] MC layer (assembler backend, code emitter, instruction printer)
-- [ ] Instruction set encoding (TableGen)
-- [ ] Instruction selection (ISel)
-- [ ] Register allocation
-- [ ] Code generation passes
-- [ ] Calling conventions
-- [ ] Instruction scheduling
+- [x] 基础目标基础设施
+- [x] 寄存器定义（GPR，保留寄存器）
+- [x] MC 层（汇编器后端、代码发射器、指令打印器）
+- [ ] 指令集编码（TableGen）
+- [ ] 指令选择（ISel）
+- [ ] 寄存器分配
+- [ ] 代码生成 Pass
+- [ ] 调用约定
+- [ ] 指令调度
 
-## Notes
+## 注意事项
 
-- Built as OOT (out-of-tree) plugin - loads with `llc-14 -load`
-- ELF object writer is deferred; using assembly output (`llc -filetype=asm`) for now
-- CSR registers are accessed via csrr/csrw instructions with immediate indices, not as TableGen registers
-- Only R1-R13 are allocatable by the register allocator; ZR, SP, and FLAGS are reserved
+- 作为 OOT（out-of-tree）插件构建 - 使用 `llc-14 -load` 加载
+- ELF object writer 暂缓，目前使用汇编输出（`llc -filetype=asm`）
+- CSR 寄存器通过 csrr/csrw 指令以立即数索引访问，不作为 TableGen 寄存器
+- 只有 R1-R13 可被寄存器分配器分配；ZR、SP 和 FLAGS 为保留寄存器

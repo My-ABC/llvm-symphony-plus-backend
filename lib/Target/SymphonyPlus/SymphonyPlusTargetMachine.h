@@ -1,4 +1,4 @@
-//===-- SymphonyPlusTargetMachine.h - SymphonyPlus Target Machine --------===//
+//===-- SymphonyPlusTargetMachine.h - SymphonyPlus 目标机器 --------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.

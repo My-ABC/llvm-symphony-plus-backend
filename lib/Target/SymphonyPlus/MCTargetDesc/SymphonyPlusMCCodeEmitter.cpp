@@ -1,4 +1,4 @@
-//===-- SymphonyPlusMCCodeEmitter.cpp - SymphonyPlus Code Emitter --------===//
+//===-- SymphonyPlusMCCodeEmitter.cpp - SymphonyPlus 代码发射器 --------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -21,11 +21,11 @@ using namespace llvm;
 void SymphonyPlusMCCodeEmitter::encodeInstruction(
     const MCInst &Inst, SmallVectorImpl<char> &CB,
     SmallVectorImpl<MCFixup> &Fixups, const MCSubtargetInfo &STI) const {
-  // Placeholder: generate 32-bit instruction encoding
-  // This will be filled in after TableGen generates the instruction definitions
+  // 占位符：生成 32 位指令编码
+  // 在 TableGen 生成指令定义后填充
   uint32_t Binary = 0;
 
-  // Write the 32-bit instruction in little-endian format
+  // 以小端格式写入 32 位指令
   support::endian::write<uint32_t>(CB, Binary, llvm::endianness::little);
 }
 
