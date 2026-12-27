@@ -1,4 +1,4 @@
-//===-- SymphonyPlusRegisterInfo.h - SymphonyPlus 寄存器信息 ----------===//
+//===-- SymPlRegisterInfo.h - SymPl 寄存器信息 ----------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,18 +6,18 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSREGISTERINFO_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSREGISTERINFO_H
+#ifndef LLVM_LIB_TARGET_SYMPL_SYMPLREGISTERINFO_H
+#define LLVM_LIB_TARGET_SYMPL_SYMPLREGISTERINFO_H
 
 #include "llvm/CodeGen/TargetRegisterInfo.h"
 
 #define GET_REGINFO_HEADER
-#include "SymphonyPlusGenRegisterInfo.inc"
+#include "SymPlGenRegisterInfo.inc"
 
 namespace llvm {
 
-struct SymphonyPlusRegisterInfo : public SymphonyPlusGenRegisterInfo {
-  SymphonyPlusRegisterInfo();
+struct SymPlRegisterInfo : public SymPlGenRegisterInfo {
+  SymPlRegisterInfo();
 
   const uint32_t *getCallPreservedMask(const MachineFunction &MF,
                                        CallingConv::ID CC) const override;
@@ -41,4 +41,4 @@ struct SymphonyPlusRegisterInfo : public SymphonyPlusGenRegisterInfo {
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSREGISTERINFO_H
+#endif // LLVM_LIB_TARGET_SYMPL_SYMPLREGISTERINFO_H

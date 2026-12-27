@@ -1,4 +1,4 @@
-//===-- SymphonyPlusMCTargetDesc.cpp - SymphonyPlus 目标描述 ---===//
+//===-- SymPlMCTargetDesc.cpp - SymPl 目标描述 ---===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,9 +6,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "SymphonyPlusMCTargetDesc.h"
-#include "SymphonyPlusInstPrinter.h"
-#include "SymphonyPlusMCAsmInfo.h"
+#include "SymPlMCTargetDesc.h"
+#include "SymPlInstPrinter.h"
+#include "SymPlMCAsmInfo.h"
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/MC/MCSubtargetInfo.h"
@@ -18,36 +18,36 @@
 using namespace llvm;
 
 #define GET_INSTRINFO_MC_DESC
-#include "SymphonyPlusGenInstrInfo.inc"
+#include "SymPlGenInstrInfo.inc"
 
 #define GET_SUBTARGETINFO_MC_DESC
-#include "SymphonyPlusGenSubtargetInfo.inc"
+#include "SymPlGenSubtargetInfo.inc"
 
 #define GET_REGINFO_MC_DESC
-#include "SymphonyPlusGenRegisterInfo.inc"
+#include "SymPlGenRegisterInfo.inc"
 
-static MCInstrInfo *createSymphonyPlusMCInstrInfo() {
+static MCInstrInfo *createSymPlMCInstrInfo() {
   MCInstrInfo *X = new MCInstrInfo();
-  InitSymphonyPlusMCInstrInfo(X);
+  InitSymPlMCInstrInfo(X);
   return X;
 }
 
-static MCRegisterInfo *createSymphonyPlusMCRegisterInfo(const Triple &TT) {
+static MCRegisterInfo *createSymPlMCRegisterInfo(const Triple &TT) {
   MCRegisterInfo *X = new MCRegisterInfo();
-  InitSymphonyPlusMCRegisterInfo(X, 0); // PC 寄存器
+  InitSymPlMCRegisterInfo(X, 0); // PC 寄存器
   return X;
 }
 
-static MCSubtargetInfo *createSymphonyPlusMCSubtargetInfo(const Triple &TT,
+static MCSubtargetInfo *createSymPlMCSubtargetInfo(const Triple &TT,
                                                          StringRef CPU,
                                                          StringRef FS) {
   return createMCSubtargetInfoImpl(TT, CPU, /*TuneCPU*/ CPU, FS);
 }
 
-static MCAsmInfo *createSymphonyPlusMCAsmInfo(const MCRegisterInfo &MRI,
+static MCAsmInfo *createSymPlMCAsmInfo(const MCRegisterInfo &MRI,
                                               const Triple &TT,
                                               const MCTargetOptions &Options) {
-  MCAsmInfo *MAI = new SymphonyPlusMCAsmInfo(TT);
+  MCAsmInfo *MAI = new SymPlMCAsmInfo(TT);
 
   MAI->setPrivateGlobalPrefix(".L");
   MAI->setExceptionsType(ExceptionHandling::DwarfCFI);
@@ -57,24 +57,24 @@ static MCAsmInfo *createSymphonyPlusMCAsmInfo(const MCRegisterInfo &MRI,
   return MAI;
 }
 
-static MCInstPrinter *createSymphonyPlusMCInstPrinter(const Triple &T,
+static MCInstPrinter *createSymPlMCInstPrinter(const Triple &T,
                                                       unsigned SyntaxVariant,
                                                       const MCAsmInfo &MAI,
                                                       const MCInstrInfo &MII,
                                                       const MCRegisterInfo &MRI) {
-  return new SymphonyPlusInstPrinter(MAI, MII, MRI);
+  return new SymPlInstPrinter(MAI, MII, MRI);
 }
 
-extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTargetMC() {
-  Target &T = getTheSymphonyPlusTarget();
-  RegisterMCAsmInfo<SymphonyPlusMCAsmInfo> X(T);
+extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymPlTargetMC() {
+  Target &T = getTheSymPlTarget();
+  RegisterMCAsmInfo<SymPlMCAsmInfo> X(T);
   RegisterMCInstrInfo Y(T);
   RegisterMCRegInfo Z(T);
   RegisterMCSubtargetInfo W(T);
 
-  TargetRegistry::RegisterMCInstPrinter(T, createSymphonyPlusMCInstPrinter);
-  TargetRegistry::RegisterMCCodeEmitter(T, createSymphonyPlusMCCodeEmitter);
-  TargetRegistry::RegisterMCAsmBackend(T, createSymphonyPlusAsmBackend);
+  TargetRegistry::RegisterMCInstPrinter(T, createSymPlMCInstPrinter);
+  TargetRegistry::RegisterMCCodeEmitter(T, createSymPlMCCodeEmitter);
+  TargetRegistry::RegisterMCAsmBackend(T, createSymPlAsmBackend);
   // TODO: ELF object writer - 暂缓，目前使用汇编输出
-  // TargetRegistry::RegisterObjectTarget(T, createSymphonyPlusELFObjectWriter);
+  // TargetRegistry::RegisterObjectTarget(T, createSymPlELFObjectWriter);
 }

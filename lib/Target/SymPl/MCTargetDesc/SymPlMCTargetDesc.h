@@ -1,4 +1,4 @@
-//===-- SymphonyPlusMCTargetDesc.h - SymphonyPlus 目标描述 ----===//
+//===-- SymPlMCTargetDesc.h - SymPl 目标描述 ----===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_H
+#ifndef LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_H
+#define LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_H
 
 #include "llvm/TargetParser/Triple.h"
 #include <stdint.h>
@@ -25,17 +25,17 @@ class StringRef;
 class Target;
 class raw_pwrite_stream;
 
-MCAsmBackend *createSymphonyPlusAsmBackend(const Target &T,
+MCAsmBackend *createSymPlAsmBackend(const Target &T,
                                            const MCSubtargetInfo &STI,
                                            const MCRegisterInfo &MRI,
                                            const MCTargetOptions &Options);
 
-MCCodeEmitter *createSymphonyPlusMCCodeEmitter(const MCInstrInfo &MCII,
+MCCodeEmitter *createSymPlMCCodeEmitter(const MCInstrInfo &MCII,
                                                MCContext &Ctx);
 
 // TODO: ELF object writer - 暂缓，目前使用汇编输出
-// MCObjectTargetWriter *createSymphonyPlusELFObjectWriter(uint8_t OSABI);
+// MCObjectTargetWriter *createSymPlELFObjectWriter(uint8_t OSABI);
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_H
+#endif // LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_H

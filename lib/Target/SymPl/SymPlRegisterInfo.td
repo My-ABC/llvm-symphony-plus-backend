@@ -1,4 +1,4 @@
-//===-- SymphonyPlusRegisterInfo.td - SymphonyPlus Register Definitions ---===//
+//===-- SymPlRegisterInfo.td - SymPl Register Definitions ---===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -8,7 +8,7 @@
 
 // General Purpose Registers
 // Encoding matches the ISA specification (4-bit encoding)
-let Namespace = "SymphonyPlus" in {
+let Namespace = "SymPl" in {
   def ZR    : Register<"zr">,    DwarfRegNum<0>;  // 0000 - Hard zero, reads as 0, writes ignored
   def R1    : Register<"r1">,    DwarfRegNum<1>;  // 0001
   def R2    : Register<"r2">,    DwarfRegNum<2>;  // 0010
@@ -33,19 +33,19 @@ let Namespace = "SymphonyPlus" in {
 
 // Register Classes
 // Only R1-R13 are allocatable by the register allocator
-def GPR : RegisterClass<"SymphonyPlus", [i32], 32,
+def GPR : RegisterClass<"SymPl", [i32], 32,
           (add R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13)> {
   let RegClassKind = "GPRRegClass";
 }
 
 // GPR with ZR included (for instructions that can use ZR as destination)
-def GPRWithZR : RegisterClass<"SymphonyPlus", [i32], 32,
+def GPRWithZR : RegisterClass<"SymPl", [i32], 32,
                  (add ZR, R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13)> {
   let RegClassKind = "GPRRegClass";
 }
 
 // GPR with SP included (for instructions that can use SP as operand)
-def GPRWithSP : RegisterClass<"SymphonyPlus", [i32], 32,
+def GPRWithSP : RegisterClass<"SymPl", [i32], 32,
                  (add R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, SP)> {
   let RegClassKind = "GPRRegClass";
 }

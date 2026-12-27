@@ -1,4 +1,4 @@
-//===-- SymphonyPlus.h - SymphonyPlus 目标顶层接口 ----===//
+//===-- SymPl.h - SymPl 目标顶层接口 ----===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,16 +6,16 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUS_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUS_H
+#ifndef LLVM_LIB_TARGET_SYMPL_SYMPL_H
+#define LLVM_LIB_TARGET_SYMPL_SYMPL_H
 
 namespace llvm {
 class Target;
-class SymphonyPlusTargetMachine;
+class SymPlTargetMachine;
 
 // 目标注册函数（从初始化调用）
-Target &getTheSymphonyPlusTarget();
+Target &getTheSymPlTarget();
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUS_H
+#endif // LLVM_LIB_TARGET_SYMPL_SYMPL_H

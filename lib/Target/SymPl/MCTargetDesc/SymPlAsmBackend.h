@@ -1,4 +1,4 @@
-//===-- SymphonyPlusAsmBackend.h - SymphonyPlus 汇编器后端 --------===//
+//===-- SymPlAsmBackend.h - SymPl 汇编器后端 --------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSASMBACKEND_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSASMBACKEND_H
+#ifndef LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLASMBACKEND_H
+#define LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLASMBACKEND_H
 
 #include "llvm/MC/MCAsmBackend.h"
 #include "llvm/MC/MCObjectWriter.h"
@@ -17,9 +17,9 @@ class MCAssembler;
 class MCContext;
 class MCFixup;
 class MCSubtargetInfo;
-class SymphonyPlusAsmBackend : public MCAsmBackend {
+class SymPlAsmBackend : public MCAsmBackend {
 public:
-  SymphonyPlusAsmBackend(const MCSubtargetInfo &STI);
+  SymPlAsmBackend(const MCSubtargetInfo &STI);
 
   unsigned getNumFixupKinds() const override { return 0; }
 
@@ -50,4 +50,4 @@ public:
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSASMBACKEND_H
+#endif // LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLASMBACKEND_H

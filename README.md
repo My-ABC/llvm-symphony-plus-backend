@@ -45,21 +45,21 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 │   ├── cpu.isa                      # ISA 规范
 │   ├── change.log                   # ISA 更新日志
 │   └── screen和keyboard使用.txt       # 显示和输入设备规格
-└── lib/Target/SymphonyPlus/
+└── lib/Target/SymPl/
     ├── CMakeLists.txt                # 目标 CMake 配置
-    ├── SymphonyPlus.td              # 目标描述（TableGen）
-    ├── SymphonyPlusRegisterInfo.td   # 寄存器定义
-    ├── SymphonyPlus.h                # 目标头文件
-    ├── SymphonyPlusTargetInfo.h/cpp # 目标注册
-    ├── SymphonyPlusTargetMachine.h/cpp # 目标机器和 Pass 配置
-    ├── SymphonyPlusRegisterInfo.h/cpp # 寄存器信息实现
+    ├── SymPl.td              # 目标描述（TableGen）
+    ├── SymPlRegisterInfo.td   # 寄存器定义
+    ├── SymPl.h                # 目标头文件
+    ├── SymPlTargetInfo.h/cpp # 目标注册
+    ├── SymPlTargetMachine.h/cpp # 目标机器和 Pass 配置
+    ├── SymPlRegisterInfo.h/cpp # 寄存器信息实现
     └── MCTargetDesc/
         ├── CMakeLists.txt            # MC 层 CMake
-        ├── SymphonyPlusMCTargetDesc.h/cpp # MC 目标描述
-        ├── SymphonyPlusMCAsmInfo.h/cpp    # 汇编信息
-        ├── SymphonyPlusInstPrinter.h/cpp # 指令打印器
-        ├── SymphonyPlusAsmBackend.h/cpp   # 汇编器后端
-        └── SymphonyPlusMCCodeEmitter.h/cpp # 代码发射器
+        ├── SymPlMCTargetDesc.h/cpp # MC 目标描述
+        ├── SymPlMCAsmInfo.h/cpp    # 汇编信息
+        ├── SymPlInstPrinter.h/cpp # 指令打印器
+        ├── SymPlAsmBackend.h/cpp   # 汇编器后端
+        └── SymPlMCCodeEmitter.h/cpp # 代码发射器
 ```
 
 ## 构建说明（OOT 插件）
@@ -70,14 +70,14 @@ cmake -DLLVM_DIR=/usr/lib/llvm-14/cmake ..
 make
 ```
 
-这将把后端构建为共享库插件（`libLLVMSymphonyPlus.so`）。
+这将把后端构建为共享库插件（`libLLVMSymPl.so`）。
 
 ## 使用方法
 
 使用 llc 加载插件：
 
 ```bash
-llc-14 -load=build/lib/LLVMSymphonyPlus.so -march=symphonyplus -filetype=asm input.ll -o output.asm
+llc-14 -load=build/lib/LLVMSymPl.so -march=symphonyplus -filetype=asm input.ll -o output.asm
 ```
 
 ## 当前状态

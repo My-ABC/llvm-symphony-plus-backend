@@ -1,4 +1,4 @@
-//===-- SymphonyPlusTargetMachine.h - SymphonyPlus 目标机器 --------===//
+//===-- SymPlTargetMachine.h - SymPl 目标机器 --------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,17 +6,17 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSTARGETMACHINE_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSTARGETMACHINE_H
+#ifndef LLVM_LIB_TARGET_SYMPL_SYMPLTARGETMACHINE_H
+#define LLVM_LIB_TARGET_SYMPL_SYMPLTARGETMACHINE_H
 
 #include "llvm/Target/TargetMachine.h"
 #include "llvm/IR/DataLayout.h"
 
 namespace llvm {
 
-class SymphonyPlusTargetMachine : public LLVMTargetMachine {
+class SymPlTargetMachine : public LLVMTargetMachine {
 public:
-  SymphonyPlusTargetMachine(const Target &T, const Triple &TT, StringRef CPU,
+  SymPlTargetMachine(const Target &T, const Triple &TT, StringRef CPU,
                             StringRef FS, const TargetOptions &Options,
                             Reloc::Model RM, CodeModel::Model CM,
                             CodeGenOpt::Level OL);
@@ -33,4 +33,4 @@ private:
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSTARGETMACHINE_H
+#endif // LLVM_LIB_TARGET_SYMPL_SYMPLTARGETMACHINE_H

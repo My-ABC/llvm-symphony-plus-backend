@@ -1,4 +1,4 @@
-//===-- SymphonyPlusInstPrinter.h - SymphonyPlus 指令打印器 -------------===//
+//===-- SymPlInstPrinter.h - SymPl 指令打印器 -------------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSINSTPRINTER_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSINSTPRINTER_H
+#ifndef LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLINSTPRINTER_H
+#define LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLINSTPRINTER_H
 
 #include "llvm/MC/MCInstPrinter.h"
 
@@ -16,9 +16,9 @@ class MCAsmInfo;
 class MCInstrInfo;
 class MCRegisterInfo;
 
-class SymphonyPlusInstPrinter : public MCInstPrinter {
+class SymPlInstPrinter : public MCInstPrinter {
 public:
-  SymphonyPlusInstPrinter(const MCAsmInfo &MAI, const MCInstrInfo &MII,
+  SymPlInstPrinter(const MCAsmInfo &MAI, const MCInstrInfo &MII,
                          const MCRegisterInfo &MRI);
 
   bool printInst(const MCInst *MI, uint64_t Address, StringRef Annot,
@@ -27,4 +27,4 @@ public:
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSINSTPRINTER_H
+#endif // LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLINSTPRINTER_H

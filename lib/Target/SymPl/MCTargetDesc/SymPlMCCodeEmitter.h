@@ -1,4 +1,4 @@
-//===-- SymphonyPlusMCCodeEmitter.h - SymphonyPlus 代码发射器 ---------===//
+//===-- SymPlMCCodeEmitter.h - SymPl 代码发射器 ---------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSMCCODEEMITTER_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSMCCODEEMITTER_H
+#ifndef LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLMCCODEEMITTER_H
+#define LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLMCCODEEMITTER_H
 
 #include "llvm/MC/MCCodeEmitter.h"
 #include "llvm/MC/MCContext.h"
@@ -15,13 +15,13 @@
 
 namespace llvm {
 
-class SymphonyPlusMCCodeEmitter : public MCCodeEmitter {
+class SymPlMCCodeEmitter : public MCCodeEmitter {
   MCContext &Ctx;
 
 public:
-  SymphonyPlusMCCodeEmitter(MCContext &Ctx) : Ctx(Ctx) {}
+  SymPlMCCodeEmitter(MCContext &Ctx) : Ctx(Ctx) {}
 
-  ~SymphonyPlusMCCodeEmitter() override = default;
+  ~SymPlMCCodeEmitter() override = default;
 
   void encodeInstruction(const MCInst &Inst, SmallVectorImpl<char> &CB,
                         SmallVectorImpl<MCFixup> &Fixups,
@@ -34,4 +34,4 @@ public:
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_MCTARGETDESC_SYMPHONYPLUSMCCODEEMITTER_H
+#endif // LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_SYMPLMCCODEEMITTER_H

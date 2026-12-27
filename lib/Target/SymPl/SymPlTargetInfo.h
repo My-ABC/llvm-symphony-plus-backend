@@ -1,4 +1,4 @@
-//===-- SymphonyPlusTargetInfo.h - SymphonyPlus 目标信息 ----*- C++ -*-===//
+//===-- SymPlTargetInfo.h - SymPl 目标信息 ----*- C++ -*-===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,16 +6,16 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSTARGETINFO_H
-#define LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSTARGETINFO_H
+#ifndef LLVM_LIB_TARGET_SYMPL_SYMPLTARGETINFO_H
+#define LLVM_LIB_TARGET_SYMPL_SYMPLTARGETINFO_H
 
 namespace llvm {
 class Target;
 class Triple;
 
-// 获取 SymphonyPlus 目标
-Target &getTheSymphonyPlusTarget();
+// 获取 SymPl 目标
+Target &getTheSymPlTarget();
 
 } // end namespace llvm
 
-#endif // LLVM_LIB_TARGET_SYMPHONYPLUS_SYMPHONYPLUSTARGETINFO_H
+#endif // LLVM_LIB_TARGET_SYMPL_SYMPLTARGETINFO_H

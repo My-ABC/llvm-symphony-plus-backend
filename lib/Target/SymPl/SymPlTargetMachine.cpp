@@ -1,4 +1,4 @@
-//===-- SymphonyPlusTargetMachine.cpp - SymphonyPlus 目标机器 ------===//
+//===-- SymPlTargetMachine.cpp - SymPl 目标机器 ------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "SymphonyPlusTargetMachine.h"
-#include "SymphonyPlusTargetInfo.h"
+#include "SymPlTargetMachine.h"
+#include "SymPlTargetInfo.h"
 #include "llvm/IR/Attributes.h"
 #include "llvm/IR/Function.h"
 #include "llvm/MC/TargetRegistry.h"
@@ -15,8 +15,8 @@
 
 using namespace llvm;
 
-extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymphonyPlusTarget() {
-  RegisterTargetMachine<SymphonyPlusTargetMachine> X(getTheSymphonyPlusTarget());
+extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymPlTarget() {
+  RegisterTargetMachine<SymPlTargetMachine> X(getTheSymPlTarget());
 }
 
 static const char *getDataLayoutString(const Triple &TT) {
@@ -26,7 +26,7 @@ static const char *getDataLayoutString(const Triple &TT) {
   return "e-m:e-p:32:32-i64:64-f80:128-n8:16:32:64-S128";
 }
 
-SymphonyPlusTargetMachine::SymphonyPlusTargetMachine(
+SymPlTargetMachine::SymPlTargetMachine(
     const Target &T, const Triple &TT, StringRef CPU, StringRef FS,
     const TargetOptions &Options, Reloc::Model RM, CodeModel::Model CM,
     CodeGenOpt::Level OL)
@@ -37,13 +37,13 @@ SymphonyPlusTargetMachine::SymphonyPlusTargetMachine(
 }
 
 namespace {
-class SymphonyPlusPassConfig : public TargetPassConfig {
+class SymPlPassConfig : public TargetPassConfig {
 public:
-  SymphonyPlusPassConfig(SymphonyPlusTargetMachine &TM, PassManagerBase &PM)
+  SymPlPassConfig(SymPlTargetMachine &TM, PassManagerBase &PM)
       : TargetPassConfig(TM, PM) {}
 
-  SymphonyPlusTargetMachine &getSymphonyPlusTargetMachine() const {
-    return getTM<SymphonyPlusTargetMachine>();
+  SymPlTargetMachine &getSymPlTargetMachine() const {
+    return getTM<SymPlTargetMachine>();
   }
 
   bool addInstSelector() override {
@@ -61,7 +61,7 @@ public:
 };
 } // namespace
 
-TargetPassConfig *SymphonyPlusTargetMachine::createPassConfig(
+TargetPassConfig *SymPlTargetMachine::createPassConfig(
     PassManagerBase &PM) {
-  return new SymphonyPlusPassConfig(*this, PM);
+  return new SymPlPassConfig(*this, PM);
 }

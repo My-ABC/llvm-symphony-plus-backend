@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20.0)
 
-project(SymphonyPlusBackend)
+project(SymPlBackend)
 
 # 查找 LLVM 包 - 指定版本 14
 find_package(LLVM 14.0 REQUIRED CONFIG)
@@ -29,4 +29,4 @@ set(LLVM_ENABLE_PLUGINS ON)
 set(LLVM_ENABLE_SHARED ON)
 
 # 添加目标子目录
-add_subdirectory(lib/Target/SymphonyPlus)
+add_subdirectory(lib/Target/SymPl)

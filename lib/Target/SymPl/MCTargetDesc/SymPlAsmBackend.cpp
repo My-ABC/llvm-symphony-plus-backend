@@ -1,4 +1,4 @@
-//===-- SymphonyPlusAsmBackend.cpp - SymphonyPlus 汇编器后端 ------===//
+//===-- SymPlAsmBackend.cpp - SymPl 汇编器后端 ------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "SymphonyPlusAsmBackend.h"
-#include "SymphonyPlusMCTargetDesc.h"
+#include "SymPlAsmBackend.h"
+#include "SymPlMCTargetDesc.h"
 #include "llvm/MC/MCAssembler.h"
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCFixupKindInfo.h"
@@ -16,10 +16,10 @@
 
 using namespace llvm;
 
-SymphonyPlusAsmBackend::SymphonyPlusAsmBackend(const MCSubtargetInfo &STI)
+SymPlAsmBackend::SymPlAsmBackend(const MCSubtargetInfo &STI)
     : MCAsmBackend(llvm::endianness::little) {}
 
-void SymphonyPlusAsmBackend::applyFixup(const MCAssembler &Asm,
+void SymPlAsmBackend::applyFixup(const MCAssembler &Asm,
                                         const MCFixup &Fixup,
                                         const MCValue &Target,
                                         MutableArrayRef<char> Data,
@@ -40,7 +40,7 @@ void SymphonyPlusAsmBackend::applyFixup(const MCAssembler &Asm,
   }
 }
 
-bool SymphonyPlusAsmBackend::writeNopData(raw_ostream &OS,
+bool SymPlAsmBackend::writeNopData(raw_ostream &OS,
                                            uint64_t Count) const {
   // NOP 指令是 0x00000000
   for (uint64_t i = 0; i < Count; i += 4) {
@@ -51,14 +51,14 @@ bool SymphonyPlusAsmBackend::writeNopData(raw_ostream &OS,
 }
 
 std::unique_ptr<MCObjectTargetWriter>
-SymphonyPlusAsmBackend::createObjectTargetWriter() const {
+SymPlAsmBackend::createObjectTargetWriter() const {
   // TODO: ELF object writer - 暂缓，目前使用汇编输出
   return nullptr;
 }
 
-MCAsmBackend *llvm::createSymphonyPlusAsmBackend(const Target &T,
+MCAsmBackend *llvm::createSymPlAsmBackend(const Target &T,
                                                  const MCSubtargetInfo &STI,
                                                  const MCRegisterInfo &MRI,
                                                  const MCTargetOptions &Options) {
-  return new SymphonyPlusAsmBackend(STI);
+  return new SymPlAsmBackend(STI);
 }

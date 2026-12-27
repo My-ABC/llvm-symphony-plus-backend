@@ -1,4 +1,4 @@
-//===-- SymphonyPlusMCCodeEmitter.cpp - SymphonyPlus 代码发射器 --------===//
+//===-- SymPlMCCodeEmitter.cpp - SymPl 代码发射器 --------===//
 //
 // Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 // See https://llvm.org/LICENSE.txt for license information.
@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "SymphonyPlusMCCodeEmitter.h"
-#include "SymphonyPlusMCTargetDesc.h"
+#include "SymPlMCCodeEmitter.h"
+#include "SymPlMCTargetDesc.h"
 #include "llvm/MC/MCContext.h"
 #include "llvm/MC/MCExpr.h"
 #include "llvm/MC/MCFixup.h"
@@ -18,7 +18,7 @@
 
 using namespace llvm;
 
-void SymphonyPlusMCCodeEmitter::encodeInstruction(
+void SymPlMCCodeEmitter::encodeInstruction(
     const MCInst &Inst, SmallVectorImpl<char> &CB,
     SmallVectorImpl<MCFixup> &Fixups, const MCSubtargetInfo &STI) const {
   // 占位符：生成 32 位指令编码
@@ -29,7 +29,7 @@ void SymphonyPlusMCCodeEmitter::encodeInstruction(
   support::endian::write<uint32_t>(CB, Binary, llvm::endianness::little);
 }
 
-unsigned SymphonyPlusMCCodeEmitter::getMachineOpValue(
+unsigned SymPlMCCodeEmitter::getMachineOpValue(
     const MCInst &MI, const MCOperand &MO, SmallVectorImpl<MCFixup> &Fixups,
     const MCSubtargetInfo &STI) const {
   if (MO.isReg()) {
@@ -46,7 +46,7 @@ unsigned SymphonyPlusMCCodeEmitter::getMachineOpValue(
   llvm_unreachable("Unhandled operand type");
 }
 
-MCCodeEmitter *llvm::createSymphonyPlusMCCodeEmitter(const MCInstrInfo &MCII,
+MCCodeEmitter *llvm::createSymPlMCCodeEmitter(const MCInstrInfo &MCII,
                                                      MCContext &Ctx) {
-  return new SymphonyPlusMCCodeEmitter(Ctx);
+  return new SymPlMCCodeEmitter(Ctx);
 }
