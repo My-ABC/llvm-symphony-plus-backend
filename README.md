@@ -47,6 +47,16 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 ├── LICENSE                           # MIT 许可证
 ├── PROGRESS.md                       # 开发进度追踪（已完成/缺口/下一步）
 ├── README.md
+├── test/
+│   ├── run_tests.sh                  # 测试运行器：llc-14 -load + FileCheck-14
+│   ├── lit.cfg                       # llvm-lit 配置（可选）
+│   └── codegen/                      # SelectionDAG 代码生成测试（.ll + CHECK）
+│       ├── args.ll                   #   i32 参数 r1/r2、返回值 r1
+│       ├── return.ll                 #   ret 常量 / ret 参数
+│       ├── alu.ll                    #   寄存器型与立即数型 ALU
+│       ├── i64.ll                    #   i64 参数/返回值（r1+r2 拆分）
+│       ├── call.ll                   #   直接调用 CALLI + 隐式返回寄存器
+│       └── branch.ll                 #   无条件分支
 ├── docs/
 │   ├── cpu.isa                      # ISA 规范（指令编码、格式、数据伪指令）
 │   ├── change.log                   # ISA 更新日志（v1.2 变更记录）
@@ -120,6 +130,16 @@ make
 ```bash
 llc-14 -load=build/lib/Target/SymPl/libLLVMSymPl.so -march=symphonyplus -filetype=asm input.ll -o output.asm
 ```
+
+## 测试
+
+构建插件后运行：
+
+```bash
+./test/run_tests.sh
+```
+
+测试使用 `-print-after=finalize-isel` 输出 MIR 并用 `FileCheck-14` 校验（汇编打印器尚未实现，因此不检查 `.s` 文本）。也可以用 `llvm-lit test/`（需安装 lit）。
 
 ## 当前状态
 
