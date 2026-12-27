@@ -1,0 +1,30 @@
+# CMake build directories
+build/
+cmake-build-*/
+
+# Compiled Object files
+*.o
+*.lo
+*.slo
+
+# Static and Dynamic libraries
+*.a
+*.la
+*.so
+*.dylib
+*.dll
+
+# TableGen generated files
+*Gen*.inc
+*Gen*.h
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
