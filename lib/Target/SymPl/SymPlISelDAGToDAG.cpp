@@ -43,24 +43,6 @@ private:
 
   /// Select - 主入口：优先走 TableGen 生成的模式匹配。
   void Select(SDNode *N) override {
-    // 硬件没有 sext 指令：sign_extend_inreg 手动展开为
-    //   (asr (lsl x, 32-n), 32-n)，n = 源位宽
-    if (N->getOpcode() == ISD::SIGN_EXTEND_INREG) {
-      // 操作数 1 是 VALUETYPE 节点（VTSDNode），记录源类型
-      unsigned SrcBits = cast<VTSDNode>(N->getOperand(1).getNode())
-                             ->getVT()
-                             .getSizeInBits()
-                             .getFixedValue();
-      unsigned ShAmt = 32 - SrcBits;
-      SDLoc DL(N);
-      SDValue Imm = CurDAG->getTargetConstant(ShAmt, DL, MVT::i32);
-      SDNode *Sh = CurDAG->getMachineNode(
-          SymPl::LSLri, DL, MVT::i32, {N->getOperand(0), Imm});
-      SDNode *Res = CurDAG->getMachineNode(
-          SymPl::ASRri, DL, MVT::i32, {SDValue(Sh, 0), Imm});
-      ReplaceNode(N, Res);
-      return;
-    }
     SelectCode(N);
   }
 };

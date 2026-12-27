@@ -51,6 +51,11 @@ SymPlTargetLowering::SymPlTargetLowering(const TargetMachine &TM,
   // 对齐要求
   setMinStackArgumentAlignment(Align(4));
   setPrefLoopAlignment(Align(4));
+
+  // 硬件没有 sext 指令：SIGN_EXTEND_INREG 按内层类型注册 Expand，
+  // legalizer 会展开为 shl+sra（LegalizeDAG.cpp ExpandNode）
+  for (auto VT : {MVT::i8, MVT::i16})
+    setOperationAction(ISD::SIGN_EXTEND_INREG, VT, Expand);
 }
 
 SDValue SymPlTargetLowering::LowerFormalArguments(
