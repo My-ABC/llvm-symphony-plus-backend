@@ -1,5 +1,5 @@
 [settings]
-name = "Symphony plus v1.1"
+name = "Symphony plus v1.2"
 
 [fields]
 
@@ -131,6 +131,21 @@ cmp %a(register), %b(register)
 00101010 1111aaaa 0000bbbb 00000000
 # 将寄存器 %a 和 %b 中的值进行比较，并将结果存入'flags'寄存器。
 
+mull %a(register), %b(register), %c(register)
+00101011 aaaabbbb 0000cccc 00000000
+# 对寄存器 %b 和寄存器 %c 的值执行乘法操作，并将结果的低32位存入寄存器 %a。
+
+mulh %a(register), %b(register), %c(register)
+00101100 aaaabbbb 0000cccc 00000000
+# 对寄存器 %b 和寄存器 %c 的值执行乘法操作，并将结果的高32位存入寄存器 %a。
+
+div %a(register), %b(register), %c(register)
+00101101 aaaabbbb 0000cccc 00000000
+# 对寄存器 %b 和寄存器 %c 的值执行除法操作，并将结果存入寄存器 %a。
+
+mod %a(register), %b(register), %c(register)
+00101110 aaaabbbb 0000cccc 00000000
+# 对寄存器 %b 和寄存器 %c 的值执行mod操作，并将结果存入寄存器 %a。
 
 nand %a(register), %b(register), %c:U16(immediate | label)
 00110000 aaaabbbb cccccccc cccccccc
@@ -176,6 +191,21 @@ cmp %a(register), %b:U16(immediate | label)
 00111010 1111aaaa bbbbbbbb bbbbbbbb
 # 将寄存器 %a 的值和固定值 %b 进行比较，并将结果存入'flags'寄存器。
 
+mull %a(register), %b(register), %c:U16(immediate | label)
+00111011 aaaabbbb cccccccc cccccccc
+# 对寄存器 %b 和固定值 %c 的值执行乘法操作，并将结果的低32位存入寄存器 %a。
+
+mulh %a(register), %b(register), %c:U16(immediate | label)
+00111100 aaaabbbb cccccccc cccccccc
+# 对寄存器 %b 和固定值 %c 的值执行乘法操作，并将结果的高32位存入寄存器 %a。
+
+div %a(register), %b(register), %c:U16(immediate | label)
+00111101 aaaabbbb cccccccc cccccccc
+# 对寄存器 %b 和固定值 %c 的值执行除法操作，并将结果存入寄存器 %a。
+
+mod %a(register), %b(register), %c:U16(immediate | label)
+00111110 aaaabbbb cccccccc cccccccc
+# 对寄存器 %b 和固定值 %c 的值执行mod操作，并将结果存入寄存器 %a。
 
 jmp %a(register)
 01001000 00001111 0000aaaa 00000000
