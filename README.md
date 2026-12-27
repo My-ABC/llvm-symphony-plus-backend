@@ -1,6 +1,6 @@
 # LLVM Symphony Plus 后端
 
-Symphony Plus v1.2 CPU 架构的 LLVM 后端。
+Symphony Plus v1.3 CPU 架构的 LLVM 后端。
 
 ## 依赖要求
 
@@ -30,6 +30,12 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 - 32 位定长指令
 - 内存：64MiB 主存，16MiB 外存，16MiB 非易失性内存
 - 中断/异常支持，包括定时器中断
+
+### v1.3 变更
+
+相对 v1.2 的主要更新（详见 `docs/change.log`）：
+
+- **线路重构**：完全重构线路，现在线路非常好看
 
 ### v1.2 变更
 
