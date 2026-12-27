@@ -25,6 +25,7 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
   - R1-R13: 13 个可分配的通用寄存器
   - SP (14): 栈指针，保留给 FrameLowering 使用
   - FLAGS (15): 标志寄存器，由 cmp 写入，由条件跳转读取
+  - 注意：所有 ALU 指令均不产生 FLAGS（例如 `add` 的进位不会更新 FLAGS），FLAGS 只能由 `cmp` 写入
 - 2 个 CSR 寄存器（iflags, iarg0）- 通过 csrr/csrw 指令以 4 位立即数索引访问
 - 32 位定长指令
 - 内存：64MiB 主存，16MiB 外存，16MiB 非易失性内存

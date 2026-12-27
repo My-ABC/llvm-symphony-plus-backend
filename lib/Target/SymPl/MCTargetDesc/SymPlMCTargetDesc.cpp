@@ -7,6 +7,7 @@
 //===----------------------------------------------------------------------===//
 
 #include "SymPlMCTargetDesc.h"
+#include "SymPlTargetInfo.h"
 #include "SymPlInstPrinter.h"
 #include "SymPlMCAsmInfo.h"
 #include "llvm/MC/MCInstrInfo.h"
@@ -16,6 +17,14 @@
 #include "llvm/Support/ErrorHandling.h"
 
 using namespace llvm;
+
+// 枚举定义（指令/寄存器名）
+#define GET_REGINFO_ENUM
+#include "SymPlGenRegisterInfo.inc"
+#define GET_INSTRINFO_ENUM
+#include "SymPlGenInstrInfo.inc"
+#define GET_SUBTARGETINFO_ENUM
+#include "SymPlGenSubtargetInfo.inc"
 
 #define GET_INSTRINFO_MC_DESC
 #include "SymPlGenInstrInfo.inc"
@@ -41,20 +50,7 @@ static MCRegisterInfo *createSymPlMCRegisterInfo(const Triple &TT) {
 static MCSubtargetInfo *createSymPlMCSubtargetInfo(const Triple &TT,
                                                          StringRef CPU,
                                                          StringRef FS) {
-  return createMCSubtargetInfoImpl(TT, CPU, /*TuneCPU*/ CPU, FS);
-}
-
-static MCAsmInfo *createSymPlMCAsmInfo(const MCRegisterInfo &MRI,
-                                              const Triple &TT,
-                                              const MCTargetOptions &Options) {
-  MCAsmInfo *MAI = new SymPlMCAsmInfo(TT);
-
-  MAI->setPrivateGlobalPrefix(".L");
-  MAI->setExceptionsType(ExceptionHandling::DwarfCFI);
-  MAI->setCommentString(";");
-  MAI->setAlignmentIsInBytes(false);
-
-  return MAI;
+  return createSymPlMCSubtargetInfoImpl(TT, CPU, /*TuneCPU*/ CPU, FS);
 }
 
 static MCInstPrinter *createSymPlMCInstPrinter(const Triple &T,
@@ -68,9 +64,9 @@ static MCInstPrinter *createSymPlMCInstPrinter(const Triple &T,
 extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymPlTargetMC() {
   Target &T = getTheSymPlTarget();
   RegisterMCAsmInfo<SymPlMCAsmInfo> X(T);
-  RegisterMCInstrInfo Y(T);
-  RegisterMCRegInfo Z(T);
-  RegisterMCSubtargetInfo W(T);
+  RegisterMCInstrInfoFn Y(T, createSymPlMCInstrInfo);
+  RegisterMCRegInfoFn Z(T, createSymPlMCRegisterInfo);
+  RegisterMCSubtargetInfoFn W(T, createSymPlMCSubtargetInfo);
 
   TargetRegistry::RegisterMCInstPrinter(T, createSymPlMCInstPrinter);
   TargetRegistry::RegisterMCCodeEmitter(T, createSymPlMCCodeEmitter);

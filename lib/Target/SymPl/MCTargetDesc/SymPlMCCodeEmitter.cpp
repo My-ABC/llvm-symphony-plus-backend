@@ -15,18 +15,19 @@
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/Support/EndianStream.h"
+#include "llvm/Support/Endian.h"
 
 using namespace llvm;
 
 void SymPlMCCodeEmitter::encodeInstruction(
-    const MCInst &Inst, SmallVectorImpl<char> &CB,
+    const MCInst &Inst, raw_ostream &OS,
     SmallVectorImpl<MCFixup> &Fixups, const MCSubtargetInfo &STI) const {
   // 占位符：生成 32 位指令编码
   // 在 TableGen 生成指令定义后填充
   uint32_t Binary = 0;
 
-  // 以小端格式写入 32 位指令
-  support::endian::write<uint32_t>(CB, Binary, llvm::endianness::little);
+  // 以大端格式写入 32 位指令
+  support::endian::write<uint32_t>(OS, Binary, support::big);
 }
 
 unsigned SymPlMCCodeEmitter::getMachineOpValue(
@@ -47,6 +48,7 @@ unsigned SymPlMCCodeEmitter::getMachineOpValue(
 }
 
 MCCodeEmitter *llvm::createSymPlMCCodeEmitter(const MCInstrInfo &MCII,
+                                                     const MCRegisterInfo &MRI,
                                                      MCContext &Ctx) {
   return new SymPlMCCodeEmitter(Ctx);
 }

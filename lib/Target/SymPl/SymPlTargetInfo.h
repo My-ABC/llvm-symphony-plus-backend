@@ -18,4 +18,7 @@ Target &getTheSymPlTarget();
 
 } // end namespace llvm
 
+// 目标信息层初始化（注册 Target）
+extern "C" void LLVMInitializeSymPlTargetInfo();
+
 #endif // LLVM_LIB_TARGET_SYMPL_SYMPLTARGETINFO_H

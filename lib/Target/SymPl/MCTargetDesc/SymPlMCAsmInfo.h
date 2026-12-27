@@ -13,10 +13,10 @@
 
 namespace llvm {
 class Triple;
-class StringRef;
+class MCTargetOptions;
 
 struct SymPlMCAsmInfo : public MCAsmInfoELF {
-  explicit SymPlMCAsmInfo(const Triple &TT);
+  explicit SymPlMCAsmInfo(const Triple &TT, const MCTargetOptions &Options);
 };
 
 } // end namespace llvm

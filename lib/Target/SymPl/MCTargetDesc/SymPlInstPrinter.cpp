@@ -19,12 +19,17 @@ SymPlInstPrinter::SymPlInstPrinter(const MCAsmInfo &MAI,
                                                  const MCRegisterInfo &MRI)
     : MCInstPrinter(MAI, MII, MRI) {}
 
-bool SymPlInstPrinter::printInst(const MCInst *MI, uint64_t Address,
+std::pair<const char *, uint64_t>
+SymPlInstPrinter::getMnemonic(const MCInst *MI) {
+  // 暂无指令别名
+  return {nullptr, 0};
+}
+
+void SymPlInstPrinter::printInst(const MCInst *MI, uint64_t Address,
                                        StringRef Annot,
                                        const MCSubtargetInfo &STI,
                                        raw_ostream &O) {
   // TODO: 在 TableGen 设置完成后实现指令打印
   O << "<instruction>";
   printAnnotation(O, Annot);
-  return true;
 }

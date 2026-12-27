@@ -8,12 +8,16 @@
 
 #include "SymPlRegisterInfo.h"
 #include "SymPl.h"
+#include "SymPlFrameLowering.h"
 #include "llvm/CodeGen/MachineFunction.h"
 #include "llvm/CodeGen/MachineInstrBuilder.h"
 #include "llvm/CodeGen/RegisterScavenging.h"
 #include "llvm/IR/Function.h"
 #include "llvm/Support/Debug.h"
 #include "llvm/Support/raw_ostream.h"
+
+#define GET_REGINFO_ENUM
+#include "SymPlGenRegisterInfo.inc"
 
 #define GET_REGINFO_TARGET_DESC
 #include "SymPlGenRegisterInfo.inc"
@@ -23,14 +27,23 @@ using namespace llvm;
 SymPlRegisterInfo::SymPlRegisterInfo()
     : SymPlGenRegisterInfo(0) {}
 
+// ABI（docs/function-abi.txt）：r3-r13 为被调用者保存；r1/r2 为调用者保存
+static const MCPhysReg CalleeSavedRegs[] = {
+    SymPl::R3,  SymPl::R4,  SymPl::R5,  SymPl::R6,  SymPl::R7,
+    SymPl::R8,  SymPl::R9,  SymPl::R10, SymPl::R11, SymPl::R12,
+    SymPl::R13, 0};
+
 const uint32_t *
 SymPlRegisterInfo::getCallPreservedMask(const MachineFunction &MF,
                                                CallingConv::ID CC) const {
-  // TODO: 定义调用约定保留寄存器
-  static const uint32_t CalleeSavedRegMask[] = {
-      0 // 尚未定义被调用者保存的寄存器
-  };
+  // 16 个寄存器 -> 1 个 uint32；bit3..bit13 对应 r3..r13
+  static const uint32_t CalleeSavedRegMask[] = {0x00003FF8};
   return CalleeSavedRegMask;
+}
+
+const MCPhysReg *
+SymPlRegisterInfo::getCalleeSavedRegs(const MachineFunction *MF) const {
+  return CalleeSavedRegs;
 }
 
 BitVector SymPlRegisterInfo::getReservedRegs(

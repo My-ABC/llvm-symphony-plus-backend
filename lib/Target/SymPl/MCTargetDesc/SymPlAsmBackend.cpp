@@ -13,11 +13,35 @@
 #include "llvm/MC/MCFixupKindInfo.h"
 #include "llvm/MC/MCObjectWriter.h"
 #include "llvm/Support/EndianStream.h"
+#include "llvm/Support/Endian.h"
+
+#include "llvm/BinaryFormat/ELF.h"
+#include "llvm/MC/MCELFObjectWriter.h"
+#include "llvm/MC/MCObjectWriter.h"
+#include "llvm/MC/MCValue.h"
+#include "llvm/Support/ErrorHandling.h"
 
 using namespace llvm;
 
+namespace {
+
+// 最小 ELF object writer。ISA 目前未定义 ELF e_machine，先用 EM_NONE。
+class SymPlELFObjectWriter : public MCELFObjectTargetWriter {
+public:
+  SymPlELFObjectWriter()
+      : MCELFObjectTargetWriter(/*Is64Bit=*/false, ELF::ELFOSABI_NONE,
+                                ELF::EM_NONE, /*HasRelocationAddend=*/false) {}
+
+  unsigned getRelocType(MCContext &Ctx, const MCValue &Target,
+                        const MCFixup &Fixup, bool IsPCRel) const override {
+    report_fatal_error("SymPl: no relocation types defined yet");
+  }
+};
+
+} // namespace
+
 SymPlAsmBackend::SymPlAsmBackend(const MCSubtargetInfo &STI)
-    : MCAsmBackend(llvm::endianness::little) {}
+    : MCAsmBackend(support::big) {}
 
 void SymPlAsmBackend::applyFixup(const MCAssembler &Asm,
                                         const MCFixup &Fixup,
@@ -34,26 +58,25 @@ void SymPlAsmBackend::applyFixup(const MCAssembler &Asm,
     return;
   }
 
-  // 以小端格式应用修复
+  // 以大端格式应用修复
   for (unsigned i = 0; i < NumBytes; ++i) {
-    Data[Offset + i] = (Value >> (i * 8)) & 0xFF;
+    Data[Offset + i] = (Value >> ((NumBytes - 1 - i) * 8)) & 0xFF;
   }
 }
 
-bool SymPlAsmBackend::writeNopData(raw_ostream &OS,
-                                           uint64_t Count) const {
+bool SymPlAsmBackend::writeNopData(raw_ostream &OS, uint64_t Count,
+                                           const MCSubtargetInfo *STI) const {
   // NOP 指令是 0x00000000
   for (uint64_t i = 0; i < Count; i += 4) {
     support::endian::write<uint32_t>(OS, 0x00000000,
-                                     llvm::endianness::little);
+                                     support::big);
   }
   return true;
 }
 
 std::unique_ptr<MCObjectTargetWriter>
 SymPlAsmBackend::createObjectTargetWriter() const {
-  // TODO: ELF object writer - 暂缓，目前使用汇编输出
-  return nullptr;
+  return std::make_unique<SymPlELFObjectWriter>();
 }
 
 MCAsmBackend *llvm::createSymPlAsmBackend(const Target &T,

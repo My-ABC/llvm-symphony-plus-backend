@@ -6,17 +6,13 @@
 //
 //===----------------------------------------------------------------------===//
 
-//===----------------------------------------------------------------------===//
-// 目标无关接口（TableGen 无法生成）
-//===----------------------------------------------------------------------===//
+include "llvm/Target/Target.td"
 
 def SymPlInstrInfo : InstrInfo;
-def SymPlRegisterInfo : RegisterInfo;
-def SymPlFrameLowering : FrameLowering;
 
 def SymPl : Target {
   let InstructionSet = SymPlInstrInfo;
-  let RegisterInfo = SymPlRegisterInfo;
 }
 
 include "SymPlRegisterInfo.td"
+include "SymPlInstrInfo.td"

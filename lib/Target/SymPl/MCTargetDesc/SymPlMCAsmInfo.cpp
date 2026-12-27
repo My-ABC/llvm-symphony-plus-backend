@@ -7,14 +7,21 @@
 //===----------------------------------------------------------------------===//
 
 #include "SymPlMCAsmInfo.h"
-#include "llvm/TargetParser/Triple.h"
+#include "llvm/ADT/Triple.h"
+#include "llvm/MC/MCTargetOptions.h"
 
 using namespace llvm;
 
-SymPlMCAsmInfo::SymPlMCAsmInfo(const Triple &TT) {
-  CodePointerSize = 4; // 32 位架构
+SymPlMCAsmInfo::SymPlMCAsmInfo(const Triple &TT,
+                               const MCTargetOptions &Options) {
+  CodePointerSize = 4;   // 32 位架构
   CalleeSaveStackSlotSize = 4;
-  IsLittleEndian = true;
+  IsLittleEndian = false; // 大端架构
+
+  PrivateGlobalPrefix = ".L";
+  CommentString = ";";
+  AlignmentIsInBytes = false;
+  ExceptionsType = ExceptionHandling::DwarfCFI;
 
   // ELF 特定设置
   if (TT.isOSBinFormatELF()) {

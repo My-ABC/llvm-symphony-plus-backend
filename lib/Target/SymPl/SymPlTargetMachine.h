@@ -11,6 +11,7 @@
 
 #include "llvm/Target/TargetMachine.h"
 #include "llvm/IR/DataLayout.h"
+#include "SymPlSubtarget.h"
 
 namespace llvm {
 
@@ -18,16 +19,22 @@ class SymPlTargetMachine : public LLVMTargetMachine {
 public:
   SymPlTargetMachine(const Target &T, const Triple &TT, StringRef CPU,
                             StringRef FS, const TargetOptions &Options,
-                            Reloc::Model RM, CodeModel::Model CM,
-                            CodeGenOpt::Level OL);
+                            Optional<Reloc::Model> RM,
+                            Optional<CodeModel::Model> CM,
+                            CodeGenOpt::Level OL, bool JIT);
 
   TargetPassConfig *createPassConfig(PassManagerBase &PM) override;
+
+  const TargetSubtargetInfo *getSubtargetImpl(const Function &F) const override {
+    return &Subtarget;
+  }
 
   TargetLoweringObjectFile *getObjFileLowering() const override {
     return TLOF.get();
   }
 
 private:
+  SymPlSubtarget Subtarget;
   std::unique_ptr<TargetLoweringObjectFile> TLOF;
 };
 

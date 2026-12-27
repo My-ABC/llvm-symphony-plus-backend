@@ -9,7 +9,7 @@
 #ifndef LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_H
 #define LLVM_LIB_TARGET_SYMPL_MCTARGETDESC_H
 
-#include "llvm/TargetParser/Triple.h"
+#include "llvm/ADT/Triple.h"
 #include <stdint.h>
 
 namespace llvm {
@@ -31,6 +31,7 @@ MCAsmBackend *createSymPlAsmBackend(const Target &T,
                                            const MCTargetOptions &Options);
 
 MCCodeEmitter *createSymPlMCCodeEmitter(const MCInstrInfo &MCII,
+                                               const MCRegisterInfo &MRI,
                                                MCContext &Ctx);
 
 // TODO: ELF object writer - 暂缓，目前使用汇编输出

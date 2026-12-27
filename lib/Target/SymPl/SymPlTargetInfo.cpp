@@ -22,12 +22,3 @@ extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymPlTargetInfo() {
   RegisterTarget X(getTheSymPlTarget(), "symphonyplus",
                        "Symphony Plus v1.2", "SymPl");
 }
-
-// MC 层初始化的前向声明
-extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymPlTargetMC();
-
-// 插件初始化 - 在库加载时调用
-extern "C" LLVM_EXTERNAL_VISIBILITY void LLVMInitializeSymPlTarget() {
-  LLVMInitializeSymPlTargetInfo();
-  LLVMInitializeSymPlTargetMC();
-}

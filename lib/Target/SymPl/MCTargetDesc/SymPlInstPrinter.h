@@ -21,7 +21,9 @@ public:
   SymPlInstPrinter(const MCAsmInfo &MAI, const MCInstrInfo &MII,
                          const MCRegisterInfo &MRI);
 
-  bool printInst(const MCInst *MI, uint64_t Address, StringRef Annot,
+  std::pair<const char *, uint64_t> getMnemonic(const MCInst *MI) override;
+
+  void printInst(const MCInst *MI, uint64_t Address, StringRef Annot,
                  const MCSubtargetInfo &STI, raw_ostream &O) override;
 };
 
