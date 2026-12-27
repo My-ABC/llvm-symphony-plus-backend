@@ -42,28 +42,66 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 
 ```
 .
-├── CMakeLists.txt                    # 根目录 CMake 配置
+├── CMakeLists.txt                    # 根目录 CMake 配置：声明 llvm-sympl target，
+│                                     #   挂接 lib/Target/SymPl 与 MCTargetDesc 子目录
+├── LICENSE                           # MIT 许可证
+├── PROGRESS.md                       # 开发进度追踪（已完成/缺口/下一步）
 ├── README.md
 ├── docs/
-│   ├── cpu.isa                      # ISA 规范
-│   ├── change.log                   # ISA 更新日志
+│   ├── cpu.isa                      # ISA 规范（指令编码、格式、数据伪指令）
+│   ├── change.log                   # ISA 更新日志（v1.2 变更记录）
+│   ├── function-abi.txt             # 函数调用约定：参数 r1-r4→栈，返回 r1/r1+r2，
+│   │                                #   r1/r2 调用者保存，r3-r13 被调用者保存
 │   └── screen和keyboard使用.txt       # 显示和输入设备规格
-└── lib/Target/SymPl/
-    ├── CMakeLists.txt                # 目标 CMake 配置
-    ├── SymPl.td              # 目标描述（TableGen）
-    ├── SymPlRegisterInfo.td   # 寄存器定义
-    ├── SymPl.h                # 目标头文件
-    ├── SymPlTargetInfo.h/cpp # 目标注册
-    ├── SymPlTargetMachine.h/cpp # 目标机器和 Pass 配置
-    ├── SymPlRegisterInfo.h/cpp # 寄存器信息实现
-    └── MCTargetDesc/
-        ├── CMakeLists.txt            # MC 层 CMake
-        ├── SymPlMCTargetDesc.h/cpp # MC 目标描述
-        ├── SymPlMCAsmInfo.h/cpp    # 汇编信息
-        ├── SymPlInstPrinter.h/cpp # 指令打印器
-        ├── SymPlAsmBackend.h/cpp   # 汇编器后端
-        └── SymPlMCCodeEmitter.h/cpp # 代码发射器
+└── lib/Target/SymPl/                  # LLVM Target 实现（OOT 插件 libLLVMSymPl.so）
+    ├── CMakeLists.txt                # 目标 CMake：tblgen 规则 + 源文件列表
+    │
+    │   ── TableGen 描述 ──
+    ├── SymPl.td                      # 目标顶层描述：include 各 .td、声明 Target
+    ├── SymPlRegisterInfo.td          # 寄存器定义：ZR/R1-R13/SP/FLAGS、GPRRegClass
+    ├── SymPlInstrInfo.td             # 指令定义与编码（约 680 行）：ALU/MOV/CALL/
+    │                                #   分支等 + SDNode（RET_FLAG/CALL）+ Pat 选择模式
+    │
+    │   ── CodeGen 核心 ──
+    ├── SymPl.h                       # 公共头：LLVMInitializeSymPlTarget* 声明、
+    │                                #   march 名 "symphonyplus"
+    ├── SymPlTargetInfo.h/cpp         # Target 注册：TargetRegistry::RegisterTarget，
+    │                                #   创建 SymPlTargetMachine
+    ├── SymPlTargetMachine.h/cpp      # TargetMachine：持有 Subtarget，PassConfig
+    │                                #   接入 createSymPlISelDag；含 dlopen 静态
+    │                                #   初始化器使 llc -load 自动注册
+    ├── SymPlSubtarget.h/cpp          # TargetSubtargetInfo：聚合 InstrInfo/
+    │                                #   RegisterInfo/TargetLowering/
+    │                                #   SelectionDAGInfo/FrameLowering
+    ├── SymPlInstrInfo.h/cpp          # TargetInstrInfo：copyPhysReg、
+    │                                #   analyzeBranch、isLoadFromStackSlot 等
+    ├── SymPlRegisterInfo.h/cpp       # TargetRegisterInfo：callee-saved 集合、
+    │                                #   栈帧寄存器、getCalleeSavedRegs
+    ├── SymPlTargetLowering.h/cpp     # TargetLowering + SymPlISD::NodeType：
+    │                                #   LowerFormalArguments/LowerReturn/LowerCall
+    │                                #   按 function-abi.txt 实现；含
+    │                                #   computeRegisterProperties（关键初始化）
+    ├── SymPlFrameLowering.h/cpp      # TargetFrameLowering 骨架（prologue/
+    │                                #   epilogue 待实现）
+    ├── SymPlSelectionDAGInfo.h       # SelectionDAGTargetInfo 最小子类
+    ├── SymPlISelDAGToDAG.h/cpp       # DAGToDAG 指令选择器：内联
+    │                                #   SymPlGenDAGISel.inc 生成的模式匹配器
+    └── SymPlAsmPrinter.h/cpp         # AsmPrinter：emit 函数汇编输出
+
+    └── MCTargetDesc/                  # MC（Machine Code）层：汇编器/目标文件输出
+        ├── SymPlMCTargetDesc.h/cpp   # createMCInstrInfo/MCRegisterInfo/
+        │                            #   MCSubtargetInfo 工厂，注册 MC 层
+        ├── SymPlMCAsmInfo.h/cpp      # MCAsmInfo：注释符、大端、ELF 属性
+        ├── SymPlInstPrinter.h/cpp    # MCInstPrinter：指令→汇编文本
+        │                            #   （当前占位：输出 <instruction>）
+        ├── SymPlAsmBackend.h/cpp     # MCAsmBackend：fixup、section flags、
+        │                            #   createObjectWriter（ELF object writer，
+        │                            #   e_machine 暂用 EM_NONE）
+        └── SymPlMCCodeEmitter.h/cpp  # MCCodeEmitter：指令→机器码编码
+                                     #   （当前占位）
 ```
+
+生成的 TableGen 产物在 `build/lib/Target/SymPl/gen/`（不入库）：`SymPlGenInstrInfo.inc`、`SymPlGenRegisterInfo.inc`、`SymPlGenSubtargetInfo.inc`、`SymPlGenDAGISel.inc`。
 
 ## 构建说明（OOT 插件）
 
@@ -80,19 +118,22 @@ make
 使用 llc 加载插件：
 
 ```bash
-llc-14 -load=build/lib/LLVMSymPl.so -march=symphonyplus -filetype=asm input.ll -o output.asm
+llc-14 -load=build/lib/Target/SymPl/libLLVMSymPl.so -march=symphonyplus -filetype=asm input.ll -o output.asm
 ```
 
 ## 当前状态
 
-- [x] 基础目标基础设施
+- [x] 基础目标基础设施（Target 注册、Subtarget、TargetMachine）
 - [x] 寄存器定义（GPR，保留寄存器）
-- [x] MC 层（汇编器后端、代码发射器、指令打印器）
-- [ ] 指令集编码（TableGen）
-- [ ] 指令选择（ISel）
-- [ ] 寄存器分配
-- [ ] 代码生成 Pass
-- [ ] 调用约定
+- [x] TableGen 指令定义与编码字段
+- [x] SelectionDAG 指令选择（DAGToDAG ISel）：ALU/MOV/RET/CALL 已可选
+- [x] 调用约定 lowering（`docs/function-abi.txt`）：参数/返回已验证
+- [x] 寄存器分配前端（COPY 发射、live-in/out 正常）
+- [ ] load/store、brcond/cmp/setcc 等 ISel 模式
+- [ ] Prologue/Epilogue（callee-saved 保存/恢复、栈帧）
+- [ ] 栈传参（>4 参数）
+- [ ] 指令打印器与代码发射器正式实现（当前占位）
+- [ ] ELF `e_machine` 定义
 - [ ] 指令调度
 
 ## 注意事项
