@@ -24,8 +24,8 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
   - ZR (0): 硬零寄存器，读出恒为 0，写入无效
   - R1-R13: 13 个可分配的通用寄存器
   - SP (14): 栈指针，保留给 FrameLowering 使用
-  - FLAGS (15): 标志寄存器，由 cmp 写入，由条件跳转读取
-  - 注意：所有 ALU 指令均不产生 FLAGS（例如 `add` 的进位不会更新 FLAGS），FLAGS 只能由 `cmp` 写入
+  - FLAGS (15): 标志寄存器，由 cmp 和 ALU 指令写入，由条件跳转读取
+  - 注意：v1.3 开始 ALU 指令会更新 FLAGS（bit0~2 由 cmp 更新，bit3 为 add 的进位标志）
 - 2 个 CSR 寄存器（iflags, iarg0）- 通过 csrr/csrw 指令以 4 位立即数索引访问
 - 32 位定长指令
 - 内存：64MiB 主存，16MiB 外存，16MiB 非易失性内存
@@ -36,6 +36,9 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 相对 v1.2 的主要更新（详见 `docs/change.log`）：
 
 - **线路重构**：完全重构线路，现在线路非常好看
+- **新增 kb_haskey 指令**：返回键盘缓冲区是否有按键
+- **CPUID 更新**：版本号更新为 `0x1300001F`，新增 bit4 表示支持 kb_haskey
+- **ALU flags 更新**：ALU 指令现在会更新 flags 寄存器（bit0~2 由 cmp 更新，bit3 为 add 的进位标志）
 
 ### v1.2 变更
 
