@@ -56,7 +56,7 @@ BitVector SymPlRegisterInfo::getReservedRegs(
   // SP (14) - 栈指针，保留给 FrameLowering
   Reserved.set(SymPl::SP);
 
-  // FLAGS (15) - 标志寄存器，由 cmp 写入，由条件跳转读取
+  // FLAGS (15) - 标志寄存器，由 cmp 和 ALU 指令写入，由条件跳转读取
   Reserved.set(SymPl::FLAGS);
 
   return Reserved;

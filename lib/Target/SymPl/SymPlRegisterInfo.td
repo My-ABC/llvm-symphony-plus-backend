@@ -24,7 +24,7 @@ let Namespace = "SymPl" in {
   def R12   : Register<"r12">,   DwarfRegNum<[12]> { let HWEncoding = 12; } // 1100
   def R13   : Register<"r13">,   DwarfRegNum<[13]> { let HWEncoding = 13; } // 1101
   def SP    : Register<"sp">,    DwarfRegNum<[14]> { let HWEncoding = 14; } // 1110 - Reserved for FrameLowering
-  def FLAGS : Register<"flags">, DwarfRegNum<[15]> { let HWEncoding = 15; } // 1111 - Flags register, written by cmp, read by conditional jumps
+  def FLAGS : Register<"flags">, DwarfRegNum<[15]> { let HWEncoding = 15; } // 1111 - Flags register, written by cmp and ALU instructions, read by conditional jumps
 }
 
 // CSR registers are NOT defined as TableGen registers.

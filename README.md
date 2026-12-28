@@ -171,3 +171,4 @@ llc-14 -load=build/lib/Target/SymPl/libLLVMSymPl.so -march=symphonyplus -filetyp
 - ELF object writer 暂缓，目前使用汇编输出（`llc -filetype=asm`）
 - CSR 寄存器通过 csrr/csrw 指令以立即数索引访问，不作为 TableGen 寄存器
 - 只有 R1-R13 可被寄存器分配器分配；ZR、SP 和 FLAGS 为保留寄存器
+- v1.3 中 ALU 指令会更新 FLAGS 寄存器（bit0~2 由 cmp 更新，bit3 为 add 的进位标志），但后端代码尚未实现此逻辑（见 PROGRESS.md）

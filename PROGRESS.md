@@ -27,7 +27,7 @@ RETI
 - **MC 层最小可用**：`SymPlAsmPrinter` 已注册；`SymPlAsmBackend` 实现了 `createObjectWriter`（`MCELFObjectTargetWriter` 子类，`EM_NONE` 占位）；MCAsmInfo/MCRegInfo/MCInstrInfo/MCSubtargetInfo 接口补齐
 - **`copyPhysReg`**：COPY 机器指令发射正常（`$r1 = COPY %2`）
 - **LICENSE**：MIT
-- **README**：注明所有 ALU 指令不产生 FLAGS（进位不更新 FLAGS），FLAGS 只能由 `cmp` 写入
+- **README**：v1.3 更新 ALU flags 语义——ALU 指令会更新 FLAGS（bit0~2 由 cmp 更新，bit3 为 add 的进位标志）
 
 ## 未完成 / 已知缺口
 
@@ -37,7 +37,7 @@ RETI
 4. **条件分支**：`insertBranch` 仅处理无条件 JMPI；`analyzeBranch`/`removeBranch`/`copyPhysReg` 条件路径待补
 5. **MC 层占位**：`SymPlInstPrinter::printInst` 输出 `<instruction>`；`SymPlMCCodeEmitter` 未实现真实编码；ELF `e_machine` 未定（ISA 文档未定义，暂用 `EM_NONE`）
 6. **ABI 细节未实测**：i64 参数/返回值拆分、varargs、byval、sret
-7. **标志语义**：所有 ALU 不写 FLAGS，`brcond`/`setcc` 需全部走 `cmp` + 显式分支路径（类似 ARM `cmp`+`bcc` 风格），尚未实现
+7. **ALU flags 更新逻辑**：v1.3 中 ALU 指令会更新 FLAGS（bit0~2 由 cmp 更新，bit3 为 add 的进位标志），但后端代码尚未实现此逻辑
 
 ## 建议下一步顺序
 
