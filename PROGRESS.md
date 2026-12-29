@@ -28,6 +28,7 @@ RETI
 - **`copyPhysReg`**：COPY 机器指令发射正常（`$r1 = COPY %2`）
 - **LICENSE**：MIT
 - **README**：v1.3 更新 ALU flags 语义——ALU 指令会更新 FLAGS（bit0~2 由 cmp 更新，bit3 为 add 的进位标志）
+- **v1.3.1**：新增 adc 指令（带进位加法），CPUID 更新到 0x1300002F
 
 ## 未完成 / 已知缺口
 

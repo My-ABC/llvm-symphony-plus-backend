@@ -1,5 +1,5 @@
 [settings]
-name = "Symphony plus v1.3"
+name = "Symphony plus v1.3.1"
 
 [fields]
 
@@ -151,6 +151,10 @@ mod %a(register), %b(register), %c(register)
 00101110 aaaabbbb 0000cccc 00000000
 # 对寄存器 %b 和寄存器 %c 的值执行mod操作，并将结果存入寄存器 %a。
 
+adc %a(register), %b(register), %c(register)
+00101111 aaaabbbb 0000cccc 00000000
+# 对寄存器 %b 和寄存器 %c 的值执行 %b + %c + CY，并将结果存入寄存器 %a。
+
 nand %a(register), %b(register), %c:U16(immediate | label)
 00110000 aaaabbbb cccccccc cccccccc
 # 对寄存器 %b 的值和固定值 %c 执行按位与非运算，并将结果存入寄存器 %a。
@@ -210,6 +214,10 @@ div %a(register), %b(register), %c:U16(immediate | label)
 mod %a(register), %b(register), %c:U16(immediate | label)
 00111110 aaaabbbb cccccccc cccccccc
 # 对寄存器 %b 和固定值 %c 的值执行mod操作，并将结果存入寄存器 %a。
+
+adc %a(register), %b(register), %c:U16(immediate | label)
+00111111 aaaabbbb cccccccc cccccccc
+# 对寄存器 %b 和固定值 %c 的值执行 %b + %c + CY，并将结果存入寄存器 %a。
 
 jmp %a(register)
 01001000 00001111 0000aaaa 00000000
