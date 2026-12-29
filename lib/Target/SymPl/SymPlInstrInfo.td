@@ -55,6 +55,7 @@ class SymPlALURR<bits<8> op, string asm> : SymPlInst<op> {
   let AsmString = asm;
   let OutOperandList = (outs GPR:$a);
   let InOperandList = (ins GPR:$b, GPR:$c);
+  let Defs = [FLAGS];
 }
 
 // 寄存器 + 16 位立即数 ALU：a@23-20(目标), b@19-16, imm@15-0
@@ -68,6 +69,7 @@ class SymPlALURI<bits<8> op, string asm> : SymPlInst<op> {
   let AsmString = asm;
   let OutOperandList = (outs GPR:$a);
   let InOperandList = (ins GPR:$b, imm16:$imm);
+  let Defs = [FLAGS];
 }
 
 // mov / neg / not：与 ALU 同编码，但中间字段 {19-16} 固定为 0（ZR）
@@ -289,7 +291,9 @@ def MULLrr : SymPlALURR<0x2B, "mull $a, $b, $c">;
 def MULHrr : SymPlALURR<0x2C, "mulh $a, $b, $c">;
 def DIVrr  : SymPlALURR<0x2D, "div $a, $b, $c">;
 def MODrr  : SymPlALURR<0x2E, "mod $a, $b, $c">;
-def ADCrr  : SymPlALURR<0x2F, "adc $a, $b, $c">;
+def ADCrr  : SymPlALURR<0x2F, "adc $a, $b, $c"> {
+  let Uses = [FLAGS];  // adc 读取进位标志
+}
 
 //===----------------------------------------------------------------------===//
 // ALU 指令（立即数形式）
@@ -308,7 +312,9 @@ def MULLri : SymPlALURI<0x3B, "mull $a, $b, $imm">;
 def MULHri : SymPlALURI<0x3C, "mulh $a, $b, $imm">;
 def DIVri  : SymPlALURI<0x3D, "div $a, $b, $imm">;
 def MODri  : SymPlALURI<0x3E, "mod $a, $b, $imm">;
-def ADCri  : SymPlALURI<0x3F, "adc $a, $b, $imm">;
+def ADCri  : SymPlALURI<0x3F, "adc $a, $b, $imm"> {
+  let Uses = [FLAGS];  // adc 读取进位标志
+}
 
 //===----------------------------------------------------------------------===//
 // cmp / neg / not

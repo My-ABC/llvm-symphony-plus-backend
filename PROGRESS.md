@@ -29,6 +29,7 @@ RETI
 - **LICENSE**：MIT
 - **README**：v1.3 更新 ALU flags 语义——ALU 指令会更新 FLAGS（bit0~2 由 cmp 更新，bit3 为 add 的进位标志）
 - **v1.3.1**：新增 adc 指令（带进位加法），CPUID 更新到 0x1300002F
+- **ALU flags 更新逻辑**：在 TableGen 中为 ALU 指令添加 `Defs = [FLAGS]`，为 adc 指令添加 `Uses = [FLAGS]`，使寄存器分配器正确处理 FLAGS 依赖
 
 ## 未完成 / 已知缺口
 
@@ -38,7 +39,6 @@ RETI
 4. **条件分支**：`insertBranch` 仅处理无条件 JMPI；`analyzeBranch`/`removeBranch`/`copyPhysReg` 条件路径待补
 5. **MC 层占位**：`SymPlInstPrinter::printInst` 输出 `<instruction>`；`SymPlMCCodeEmitter` 未实现真实编码；ELF `e_machine` 未定（ISA 文档未定义，暂用 `EM_NONE`）
 6. **ABI 细节未实测**：i64 参数/返回值拆分、varargs、byval、sret
-7. **ALU flags 更新逻辑**：v1.3 中 ALU 指令会更新 FLAGS（bit0~2 由 cmp 更新，bit3 为 add 的进位标志），但后端代码尚未实现此逻辑
 
 ## 建议下一步顺序
 
