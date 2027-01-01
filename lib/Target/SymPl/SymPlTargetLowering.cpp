@@ -67,6 +67,14 @@ SymPlTargetLowering::SymPlTargetLowering(const TargetMachine &TM,
     setOperationAction(ISD::SIGN_EXTEND_INREG, VT, Expand);
 }
 
+bool SymPlTargetLowering::allowsMisalignedMemoryAccesses(
+    EVT VT, unsigned AddrSpace, Align Alignment,
+    MachineMemOperand::Flags Flags, bool *Fast) const {
+  if (Fast)
+    *Fast = true;
+  return true;
+}
+
 SDValue SymPlTargetLowering::LowerOperation(SDValue Op,
                                              SelectionDAG &DAG) const {
   if (Op.getOpcode() == ISD::FrameIndex) {
@@ -76,10 +84,9 @@ SDValue SymPlTargetLowering::LowerOperation(SDValue Op,
     if (FI->getIndex() >= 0 && Offset == 0) {
       Offset = 0;
       for (int I = 0; I <= FI->getIndex(); ++I) {
-        if (I == FI->getIndex())
-          Offset -= MF.getFrameInfo().getObjectSize(I);
-        else
-          Offset -= MF.getFrameInfo().getObjectSize(I);
+        uint64_t Size =
+            alignTo(MF.getFrameInfo().getObjectSize(I), Align(4));
+        Offset -= static_cast<int64_t>(Size);
       }
     }
     SDLoc DL(Op);
