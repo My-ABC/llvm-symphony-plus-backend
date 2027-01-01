@@ -18,6 +18,7 @@
 #include "SymPl.h"
 #include "SymPlRegisterInfo.h"
 #include "SymPlSubtarget.h"
+#include "SymPl.h"
 #include "llvm/CodeGen/MachineFrameInfo.h"
 #include "llvm/CodeGen/MachineMemOperand.h"
 #include "llvm/CodeGen/MachineFunction.h"
@@ -48,6 +49,14 @@ SymPlTargetLowering::SymPlTargetLowering(const TargetMachine &TM,
   // 栈指针使用 SP（寄存器 14）
   setStackPointerRegisterToSaveRestore(SymPl::SP);
 
+  setOperationAction(ISD::FrameIndex, MVT::i32, Custom);
+
+  // SymPl 支持 i8/i16/i32 的栈内和内存加载/存储。
+  for (auto VT : {MVT::i8, MVT::i16, MVT::i32}) {
+    setOperationAction(ISD::LOAD, VT, Legal);
+    setOperationAction(ISD::STORE, VT, Legal);
+  }
+
   // 对齐要求
   setMinStackArgumentAlignment(Align(4));
   setPrefLoopAlignment(Align(4));
@@ -56,6 +65,34 @@ SymPlTargetLowering::SymPlTargetLowering(const TargetMachine &TM,
   // legalizer 会展开为 shl+sra（LegalizeDAG.cpp ExpandNode）
   for (auto VT : {MVT::i8, MVT::i16})
     setOperationAction(ISD::SIGN_EXTEND_INREG, VT, Expand);
+}
+
+SDValue SymPlTargetLowering::LowerOperation(SDValue Op,
+                                             SelectionDAG &DAG) const {
+  if (Op.getOpcode() == ISD::FrameIndex) {
+    const FrameIndexSDNode *FI = cast<FrameIndexSDNode>(Op);
+    MachineFunction &MF = DAG.getMachineFunction();
+    int64_t Offset = MF.getFrameInfo().getObjectOffset(FI->getIndex());
+    if (FI->getIndex() >= 0 && Offset == 0) {
+      Offset = 0;
+      for (int I = 0; I <= FI->getIndex(); ++I) {
+        if (I == FI->getIndex())
+          Offset -= MF.getFrameInfo().getObjectSize(I);
+        else
+          Offset -= MF.getFrameInfo().getObjectSize(I);
+      }
+    }
+    SDLoc DL(Op);
+    SDValue SP = DAG.getRegister(SymPl::SP, MVT::i32);
+
+    if (Offset >= 0)
+      return DAG.getNode(ISD::ADD, DL, MVT::i32, SP,
+                         DAG.getConstant(Offset, DL, MVT::i32));
+    return DAG.getNode(ISD::SUB, DL, MVT::i32, SP,
+                       DAG.getConstant(-Offset, DL, MVT::i32));
+  }
+
+  return SDValue();
 }
 
 SDValue SymPlTargetLowering::LowerFormalArguments(

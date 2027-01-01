@@ -12,12 +12,18 @@
 #include "llvm/CodeGen/MachineFunction.h"
 #include "llvm/CodeGen/MachineInstrBuilder.h"
 #include "llvm/CodeGen/RegisterScavenging.h"
+#include "llvm/CodeGen/MachineFrameInfo.h"
+#include "llvm/CodeGen/MachineInstr.h"
+#include "llvm/CodeGen/TargetInstrInfo.h"
 #include "llvm/IR/Function.h"
 #include "llvm/Support/Debug.h"
 #include "llvm/Support/raw_ostream.h"
 
 #define GET_REGINFO_ENUM
 #include "SymPlGenRegisterInfo.inc"
+
+#define GET_INSTRINFO_ENUM
+#include "SymPlGenInstrInfo.inc"
 
 #define GET_REGINFO_TARGET_DESC
 #include "SymPlGenRegisterInfo.inc"
@@ -65,8 +71,26 @@ BitVector SymPlRegisterInfo::getReservedRegs(
 void SymPlRegisterInfo::eliminateFrameIndex(
     MachineBasicBlock::iterator MI, int SPAdj, unsigned FIOperandNum,
     RegScavenger *RS) const {
-  // TODO: 实现栈访问的帧索引消除
-  llvm_unreachable("Frame index elimination not yet implemented");
+  MachineFunction &MF = *MI->getMF();
+  MachineFrameInfo &MFI = MF.getFrameInfo();
+  const TargetInstrInfo &TII = *MF.getSubtarget().getInstrInfo();
+  int FI = MI->getOperand(FIOperandNum).getIndex();
+  int64_t Offset = MFI.getObjectOffset(FI) + MFI.getOffsetAdjustment();
+
+  Register Addr = MF.getRegInfo().createVirtualRegister(&SymPl::GPRRegClass);
+  MachineBasicBlock &MBB = *MI->getParent();
+  const DebugLoc &DL = MI->getDebugLoc();
+
+  if (Offset >= 0) {
+    BuildMI(MBB, MI, DL, TII.get(SymPl::ADDri), Addr)
+        .addReg(SymPl::SP)
+        .addImm(static_cast<int64_t>(Offset));
+  } else {
+    BuildMI(MBB, MI, DL, TII.get(SymPl::SUBri), Addr)
+        .addReg(SymPl::SP)
+        .addImm(static_cast<int64_t>(-Offset));
+  }
+  MI->getOperand(FIOperandNum).ChangeToRegister(Addr, false);
 }
 
 Register

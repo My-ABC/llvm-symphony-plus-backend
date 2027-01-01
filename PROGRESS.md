@@ -30,19 +30,20 @@ RETI
 - **README**：v1.3 更新 ALU flags 语义——ALU 指令会更新 FLAGS（bit0~2 由 cmp 更新，bit3 为 add 的进位标志）
 - **v1.3.1**：新增 adc 指令（带进位加法），CPUID 更新到 0x1300002F
 - **ALU flags 更新逻辑**：在 TableGen 中为 ALU 指令添加 `Defs = [FLAGS]`，为 adc 指令添加 `Uses = [FLAGS]`，使寄存器分配器正确处理 FLAGS 依赖
+- **栈操作**：已实现静态 `alloca`、i8/i16/i32 load/store、栈帧分配/释放，以及 callee-saved 寄存器的 push/pop 序言收尾
 
 ## 未完成 / 已知缺口
 
-1. **ISel 模式缺口**：`load`、`select`/`icmp`/`setcc`、栈帧（alloca）、i64 相关模式未写 → `Cannot select`
+1. **ISel 模式缺口**：`select`/`icmp`/`setcc`、i64 相关模式未写 → `Cannot select`
 2. **栈传参**：call/args 超过 4 个寄存器参数时直接 fatal error
-3. **Prologue/Epilogue**：`SymPlFrameLowering` 为空实现；callee-saved r3–r13 不会保存/恢复，含栈帧的函数不正确
+3. **栈帧**：静态栈对象、load/store 和 prologue/epilogue 已实现；超过 16 位的大型帧偏移仍需进一步拆分验证
 4. **条件分支**：`insertBranch` 仅处理无条件 JMPI；`analyzeBranch`/`removeBranch`/`copyPhysReg` 条件路径待补
 5. **MC 层占位**：`SymPlInstPrinter::printInst` 输出 `<instruction>`；`SymPlMCCodeEmitter` 未实现真实编码；ELF `e_machine` 未定（ISA 文档未定义，暂用 `EM_NONE`）
 6. **ABI 细节未实测**：i64 参数/返回值拆分、varargs、byval、sret
 
 ## 建议下一步顺序
 
-1. Prologue/Epilogue（FrameLowering）——否则任何用栈的函数都不正确
+1. 完善大型栈帧偏移、动态栈和被调用者保存寄存器的边界验证
 2. load/store + brcond/cmp/setcc 的 ISel 模式
 3. InstPrinter / CodeEmitter 正式实现（按 `docs/cpu.isa` 编码格式）
 4. 栈传参与 i64 ABI 实测

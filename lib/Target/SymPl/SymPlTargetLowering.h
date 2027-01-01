@@ -50,6 +50,8 @@ public:
                       bool isVarArg,
                       const SmallVectorImpl<ISD::OutputArg> &Outs,
                       LLVMContext &Context) const override;
+
+  SDValue LowerOperation(SDValue Op, SelectionDAG &DAG) const override;
 };
 
 } // end namespace llvm

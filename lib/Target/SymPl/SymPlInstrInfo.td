@@ -173,7 +173,7 @@ class SymPlLoadR<bits<8> op, string asm> : SymPlInst<op> {
   let Inst{7-0}   = 0b00000000;
   let AsmString = asm;
   let OutOperandList = (outs GPR:$d);
-  let InOperandList = (ins GPR:$a);
+  let InOperandList = (ins GPRWithSP:$a);
   let mayLoad = 1;
 }
 
@@ -201,7 +201,7 @@ class SymPlStoreR<bits<8> op, string asm> : SymPlInst<op> {
   let Inst{7-0}   = 0b00000000;
   let AsmString = asm;
   let OutOperandList = (outs);
-  let InOperandList = (ins GPR:$v, GPR:$a);
+  let InOperandList = (ins GPR:$v, GPRWithSP:$a);
   let mayStore = 1;
 }
 
@@ -680,6 +680,16 @@ def : Pat<(sra GPR:$b, imm16:$imm), (ASRri GPR:$b, imm16:$imm)>;
 def : Pat<(mul GPR:$b, imm16:$imm), (MULLri GPR:$b, imm16:$imm)>;
 def : Pat<(udiv GPR:$b, imm16:$imm), (DIVri GPR:$b, imm16:$imm)>;
 def : Pat<(urem GPR:$b, imm16:$imm), (MODri GPR:$b, imm16:$imm)>;
+
+def : Pat<(i32 (load GPRWithSP:$a)), (LOAD32_R GPRWithSP:$a)>;
+def : Pat<(i16 (load GPRWithSP:$a)), (LOAD16_R GPRWithSP:$a)>;
+def : Pat<(i8 (load GPRWithSP:$a)), (LOAD8_R GPRWithSP:$a)>;
+
+def : Pat<(store GPR:$v, GPRWithSP:$a), (STORE32_R GPR:$v, GPRWithSP:$a)>;
+def : Pat<(truncstorei16 GPR:$v, GPRWithSP:$a),
+          (STORE16_R GPR:$v, GPRWithSP:$a)>;
+def : Pat<(truncstorei8 GPR:$v, GPRWithSP:$a),
+          (STORE8_R GPR:$v, GPRWithSP:$a)>;
 
 def : Pat<(SymPlretflag), (RETI)>;
 

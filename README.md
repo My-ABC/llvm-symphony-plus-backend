@@ -167,8 +167,9 @@ llc-14 -load=build/lib/Target/SymPl/libLLVMSymPl.so -march=symphonyplus -filetyp
 - [x] SelectionDAG 指令选择（DAGToDAG ISel）：ALU/MOV/RET/CALL 已可选
 - [x] 调用约定 lowering（`docs/function-abi.txt`）：参数/返回已验证
 - [x] 寄存器分配前端（COPY 发射、live-in/out 正常）
-- [ ] load/store、brcond/cmp/setcc 等 ISel 模式
-- [ ] Prologue/Epilogue（callee-saved 保存/恢复、栈帧）
+- [x] i32/i16/i8 load/store 与静态栈对象（alloca）ISel 模式
+- [x] Prologue/Epilogue 基础实现（栈分配、callee-saved push/pop）
+- [ ] brcond/cmp/setcc 等剩余 ISel 模式
 - [ ] 栈传参（>4 参数）
 - [ ] 指令打印器与代码发射器正式实现（当前占位）
 - [ ] ELF `e_machine` 定义
