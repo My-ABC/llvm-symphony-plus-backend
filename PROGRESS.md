@@ -31,6 +31,7 @@ RETI
 - **v1.3.1**：新增 adc 指令（带进位加法），CPUID 更新到 0x1300002F
 - **ALU flags 更新逻辑**：在 TableGen 中为 ALU 指令添加 `Defs = [FLAGS]`，为 adc 指令添加 `Uses = [FLAGS]`，使寄存器分配器正确处理 FLAGS 依赖
 - **栈操作**：已实现静态 `alloca`、i8/i16/i32 load/store、栈帧分配/释放，以及 callee-saved 寄存器的 push/pop 序言收尾
+- **Struct 参数**：LLVM 自动按字段展开为连续 i32 槽位；前四槽使用 r1-r4，第五及后续槽使用 SP 相对栈参数位置
 - **非对齐访问**：机器支持按字节寻址和非对齐 load/store；SP 以字节为地址单位，栈向低地址增长，push 执行 sp -= 4，pop 执行 sp += 4，栈帧槽位仍按 4 字节对齐
 
 ## 未完成 / 已知缺口

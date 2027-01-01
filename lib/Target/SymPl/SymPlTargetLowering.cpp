@@ -108,7 +108,6 @@ SDValue SymPlTargetLowering::LowerFormalArguments(
     SelectionDAG &DAG, SmallVectorImpl<SDValue> &InVals) const {
   MachineFunction &MF = DAG.getMachineFunction();
   MachineRegisterInfo &RegInfo = MF.getRegInfo();
-  MachineFrameInfo &MFI = MF.getFrameInfo();
 
   unsigned RegSlot = 0;   // 已使用的寄存器参数槽位 (0..3 -> r1..r4)
   unsigned StackSlot = 0; // 已使用的栈参数槽位
@@ -124,9 +123,10 @@ SDValue SymPlTargetLowering::LowerFormalArguments(
     } else {
       // 栈传参：入口 SP+0 为返回地址，栈参数从 SP+4 开始
       int64_t Offset = 4 + 4 * (int64_t)StackSlot++;
-      int FI = MFI.CreateFixedObject(4, Offset, /*IsImmutable=*/true);
-      SDValue FIN = DAG.getTargetFrameIndex(FI, MVT::i32);
-      ArgValue = DAG.getLoad(MVT::i32, dl, Chain, FIN,
+      SDValue SP = DAG.getRegister(SymPl::SP, MVT::i32);
+      SDValue ArgAddr = DAG.getNode(ISD::ADD, dl, MVT::i32, SP,
+                                    DAG.getConstant(Offset, dl, MVT::i32));
+      ArgValue = DAG.getLoad(MVT::i32, dl, Chain, ArgAddr,
                              MachinePointerInfo(), Align(4));
     }
 
@@ -191,12 +191,10 @@ SDValue SymPlTargetLowering::LowerCall(
   bool &IsTailCall = CLI.IsTailCall;
   CallingConv::ID CallConv = CLI.CallConv;
 
-  // 暂不支持尾调用与栈参数
+  // 暂不支持尾调用
   IsTailCall = false;
   if (CallConv != CallingConv::C && CallConv != CallingConv::Fast)
     report_fatal_error("SymPl: unsupported calling convention");
-  if (Outs.size() > NumArgRegs)
-    report_fatal_error("SymPl: stack call arguments not yet supported");
 
   // 分配参数位置：每个 OutputArg 是一个 32 位 part，顺序占用 r1..r4
   SmallVector<std::pair<unsigned, SDValue>, 4> RegsToPass;
@@ -212,6 +210,8 @@ SDValue SymPlTargetLowering::LowerCall(
       else
         Arg = DAG.getNode(ISD::TRUNCATE, DL, MVT::i32, Arg);
     }
+    if (i >= NumArgRegs)
+      report_fatal_error("SymPl: stack call arguments not yet supported");
     RegsToPass.push_back({ArgRegs[i], Arg});
   }
 
