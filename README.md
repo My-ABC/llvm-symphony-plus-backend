@@ -72,10 +72,12 @@ Symphony Plus 是一个 32 位 RISC 风格 CPU，具有：
 │       ├── alu.ll                    #   寄存器型与立即数型 ALU
 │       ├── i64.ll                    #   i64 参数/返回值（r1+r2 拆分）
 │       ├── call.ll                   #   直接调用 CALLI + 隐式返回寄存器
-│       └── branch.ll                 #   无条件分支
+│       ├── branch.ll                 #   无条件分支
+│       ├── sext.ll                   #   sext 手动展开为 lsl+asr（硬件无 sext 指令）
+│       └── small_types.ll            #   i8/i16 按 32 位槽位传参与返回
 ├── docs/
 │   ├── cpu.isa                      # ISA 规范（指令编码、格式、数据伪指令）
-│   ├── change.log                   # ISA 更新日志（v1.2 变更记录）
+│   ├── change.log                   # ISA 更新日志（v1.2–v1.3.1 变更记录）
 │   ├── function-abi.txt             # 函数调用约定：参数 r1-r4→栈，返回 r1/r1+r2，
 │   │                                #   r1/r2 调用者保存，r3-r13 被调用者保存
 │   └── screen和keyboard使用.txt       # 显示和输入设备规格
